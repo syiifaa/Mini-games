@@ -1,0 +1,2865 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Si Pudel & Fluttershy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Pixelify+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-sky-top: #d6eefc;
+      --bg-sky-mid: #c4e5fa;
+      --bg-sky-bot: #eaf6ff;
+      --panel-bg: #f3faff;
+      --panel-soft: #e1f2fd;
+      --blue-border: #7cb9e8;
+      --blue-dark: #38638a;
+      --blue-ink: #274766;
+      --blue-muted: #5f86ab;
+      --baby-blue: #9bd3f7;
+      --soft-blue: #b8e1fb;
+      --accent-pink: #f497b6;
+      --accent-gold: #f5b95e;
+      --shadow-blue: rgba(56, 99, 138, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--blue-ink);
+      background: linear-gradient(165deg, var(--bg-sky-top) 0%, var(--bg-sky-mid) 48%, var(--bg-sky-bot) 100%);
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      position: relative;
+    }
+
+    /* Decorative subtle floating pixel clouds / dots in page backdrop */
+    .bg-sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-dot {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.65);
+      box-shadow: 0 0 0 2px rgba(155, 211, 247, 0.25);
+      animation: floatDot 7s ease-in-out infinite;
+    }
+
+    @keyframes floatDot {
+      0%, 100% { transform: translateY(0px); opacity: 0.45; }
+      50% { transform: translateY(-10px); opacity: 0.9; }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 760px;
+      background: var(--panel-bg);
+      border: 4px solid var(--blue-border);
+      box-shadow:
+        0 0 0 4px #ffffff,
+        0 14px 36px var(--shadow-blue);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: background-color 0.6s ease, border-color 0.6s ease, box-shadow 0.6s ease;
+    }
+
+    .app-shell.night-mode {
+      background: #172846;
+      border-color: #6ab0e3;
+      box-shadow:
+        0 0 0 4px #243d66,
+        0 16px 40px rgba(10, 20, 40, 0.48);
+    }
+
+    .app-shell.night-mode .title-pill {
+      background: #21385e;
+      border-color: #5ea3d9;
+      color: #d8efff;
+    }
+
+    .app-shell.night-mode .icon-btn {
+      background: #21385e;
+      border-color: #5ea3d9;
+      color: #e3f4ff;
+      box-shadow: 0 2px 0 #101e36;
+    }
+
+    .app-shell.night-mode .icon-btn:hover {
+      background: #2a4775;
+    }
+
+    .app-shell.night-mode .stage-wrap {
+      background: #13213a;
+      border-color: #6ab0e3;
+      box-shadow: inset 0 0 0 2px rgba(155, 211, 247, 0.25);
+    }
+
+    /* Header bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 4px;
+    }
+
+    .title-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--panel-soft);
+      border: 2px solid var(--baby-blue);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-family: 'Pixelify Sans', monospace;
+      font-size: clamp(0.85rem, 2.3vw, 1rem);
+      font-weight: 600;
+      color: var(--blue-dark);
+      letter-spacing: 0.3px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      appearance: none;
+      border: 2px solid var(--blue-border);
+      background: #ffffff;
+      color: var(--blue-dark);
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-family: 'Pixelify Sans', monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+      box-shadow: 0 2px 0 var(--baby-blue);
+    }
+
+    .icon-btn:hover {
+      background: var(--panel-soft);
+    }
+
+    .icon-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 0 0 var(--baby-blue);
+    }
+
+    /* Game viewport */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #cbe8fa;
+      border: 3px solid var(--blue-border);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.7);
+    }
+
+    canvas#sceneCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* Subtle floating reaction bubble when clicking objects */
+    .hint-chip {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid var(--baby-blue);
+      color: var(--blue-dark);
+      font-family: 'Pixelify Sans', monospace;
+      font-size: clamp(0.7rem, 2vw, 0.82rem);
+      padding: 3px 9px;
+      border-radius: 999px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .hint-chip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Start Overlay */
+    .overlay-layer {
+      position: absolute;
+      inset: 0;
+      background: rgba(214, 238, 252, 0.56);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 5;
+      transition: opacity 0.35s ease;
+    }
+
+    .overlay-layer.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .start-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 3px solid var(--blue-border);
+      box-shadow: 0 8px 0 var(--baby-blue), 0 14px 28px rgba(47, 79, 111, 0.16);
+      border-radius: 14px;
+      padding: clamp(14px, 3vw, 22px) clamp(18px, 4vw, 28px);
+      text-align: center;
+      max-width: 400px;
+      width: 100%;
+    }
+
+    .start-card h1 {
+      margin: 0 0 6px;
+      font-family: 'Pixelify Sans', monospace;
+      font-size: clamp(1.15rem, 3.6vw, 1.55rem);
+      color: var(--blue-dark);
+      line-height: 1.25;
+    }
+
+    .start-card p {
+      margin: 0 0 14px;
+      font-size: clamp(0.85rem, 2.3vw, 0.96rem);
+      color: var(--blue-muted);
+      line-height: 1.45;
+    }
+
+    /* Dialogue Box */
+    .dialogue-box {
+      position: relative;
+      background: #ffffff;
+      border: 3px solid var(--blue-border);
+      border-radius: 12px;
+      padding: 14px 16px 12px;
+      box-shadow: 0 4px 0 var(--soft-blue);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.1s ease;
+    }
+
+    .dialogue-box.hidden {
+      display: none;
+    }
+
+    .dialogue-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .speaker-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 11px;
+      border-radius: 8px;
+      font-family: 'Pixelify Sans', monospace;
+      font-size: clamp(0.84rem, 2.3vw, 0.96rem);
+      font-weight: 700;
+      border: 2px solid transparent;
+    }
+
+    .speaker-tag.narrator {
+      background: #e8f4fd;
+      color: #3d688f;
+      border-color: #a9d6f7;
+    }
+
+    .speaker-tag.fluttershy {
+      background: #fff3b8;
+      color: #8a5670;
+      border-color: #f4a8c5;
+    }
+
+    .speaker-tag.poodle {
+      background: #eef7ff;
+      color: #416d96;
+      border-color: #8cc7f2;
+    }
+
+    .step-counter {
+      font-family: 'Pixelify Sans', monospace;
+      font-size: 0.8rem;
+      color: var(--blue-muted);
+      background: var(--panel-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .dialogue-text {
+      margin: 0;
+      min-height: 3.1em;
+      font-size: clamp(0.92rem, 2.5vw, 1.05rem);
+      line-height: 1.55;
+      color: var(--blue-ink);
+      font-weight: 700;
+    }
+
+    .dialogue-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tap-hint {
+      font-size: clamp(0.74rem, 2vw, 0.82rem);
+      color: var(--blue-muted);
+      font-weight: 600;
+    }
+
+    .primary-btn {
+      appearance: none;
+      border: 2px solid #59a2dc;
+      background: linear-gradient(180deg, #a7dafc 0%, #7ec2f4 100%);
+      color: #1b3f61;
+      font-family: 'Pixelify Sans', monospace;
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #59a2dc;
+      transition: transform 0.1s ease, filter 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .primary-btn:hover {
+      filter: brightness(1.04);
+    }
+
+    .primary-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #59a2dc;
+    }
+
+    .secondary-btn {
+      appearance: none;
+      border: 2px solid var(--blue-border);
+      background: #ffffff;
+      color: var(--blue-dark);
+      font-family: 'Pixelify Sans', monospace;
+      font-size: clamp(0.84rem, 2.3vw, 0.94rem);
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--soft-blue);
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .secondary-btn:hover {
+      background: var(--panel-soft);
+    }
+
+    .secondary-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--soft-blue);
+    }
+
+    /* Bouquet Reveal Card (under/replacing dialogue during bouquet step) */
+    .bouquet-panel {
+      display: none;
+      background: linear-gradient(180deg, #ffffff 0%, #ebf7ff 100%);
+      border: 3px solid var(--blue-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 0 var(--soft-blue);
+      text-align: center;
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bouquet-panel.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bouquet-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    canvas#bouquetCanvas {
+      width: 112px;
+      height: 112px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      background: radial-gradient(circle, #e5f5ff 0%, #d0ecfc 70%, transparent 72%);
+      border-radius: 12px;
+      border: 2px dashed var(--baby-blue);
+      flex-shrink: 0;
+    }
+
+    .bouquet-copy {
+      max-width: 440px;
+      text-align: left;
+    }
+
+    .bouquet-copy h2 {
+      margin: 0 0 4px;
+      font-family: 'Pixelify Sans', monospace;
+      font-size: clamp(1rem, 3vw, 1.2rem);
+      color: var(--blue-dark);
+    }
+
+    .bouquet-copy p {
+      margin: 0;
+      font-size: clamp(0.88rem, 2.4vw, 0.98rem);
+      line-height: 1.5;
+      color: var(--blue-ink);
+      font-weight: 700;
+    }
+
+    /* Ticket Card Overlay / Modal View */
+    .ticket-panel {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      animation: popIn 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ticket-panel.active {
+      display: flex;
+    }
+
+    .ticket-card {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(135deg, #ffffff 0%, #eaf6ff 45%, #d6eefd 100%);
+      border: 4px solid #6cb0e3;
+      border-radius: 16px;
+      padding: clamp(14px, 3.2vw, 22px);
+      box-shadow:
+        0 0 0 3px #ffffff,
+        0 8px 0 #8ec8f2,
+        0 16px 32px rgba(56, 99, 138, 0.2);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    /* Perforated ticket notches */
+    .ticket-card::before,
+    .ticket-card::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 24px;
+      height: 24px;
+      background: var(--panel-bg);
+      border: 4px solid #6cb0e3;
+      border-radius: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+    }
+
+    .ticket-card::before { left: -15px; }
+    .ticket-card::after { right: -15px; }
+
+    .ticket-inner-border {
+      border: 2px dashed #8cc5ef;
+      border-radius: 11px;
+      padding: clamp(12px, 2.5vw, 18px) clamp(12px, 3vw, 20px);
+      position: relative;
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .ticket-badge {
+      display: inline-block;
+      background: linear-gradient(180deg, #9dd5fa 0%, #78beef 100%);
+      color: #1c4163;
+      border: 2px solid #59a0d7;
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-family: 'Pixelify Sans', monospace;
+      font-size: clamp(0.84rem, 2.5vw, 1rem);
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      margin-bottom: 10px;
+    }
+
+    .hug-stage {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 4px auto 10px;
+      cursor: pointer;
+    }
+
+    canvas#hugCanvas {
+      width: clamp(190px, 46vw, 260px);
+      height: auto;
+      aspect-ratio: 120 / 76;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      border: 3px solid var(--baby-blue);
+      border-radius: 12px;
+      background: linear-gradient(180deg, #e5f5ff 0%, #d4ecfc 100%);
+      box-shadow: 0 4px 0 #bce0f9;
+      transition: transform 0.15s ease;
+    }
+
+    .hug-stage:active canvas#hugCanvas {
+      transform: scale(0.97);
+    }
+
+    .hug-caption {
+      margin-top: 5px;
+      font-size: 0.76rem;
+      color: var(--blue-muted);
+      font-weight: 700;
+    }
+
+    .ticket-main-title {
+      margin: 6px 0 8px;
+      font-family: 'Pixelify Sans', monospace;
+      font-size: clamp(1.1rem, 3.5vw, 1.5rem);
+      line-height: 1.3;
+      color: #21496e;
+      text-shadow: 0 2px 0 #ffffff;
+    }
+
+    .ticket-sub {
+      margin: 0 auto 12px;
+      max-width: 480px;
+      font-size: clamp(0.84rem, 2.3vw, 0.94rem);
+      color: var(--blue-muted);
+      line-height: 1.5;
+      font-weight: 700;
+    }
+
+    .ticket-meta {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .meta-tag {
+      background: #ffffff;
+      border: 2px solid var(--soft-blue);
+      border-radius: 8px;
+      padding: 3px 10px;
+      font-family: 'Pixelify Sans', monospace;
+      font-size: 0.78rem;
+      color: var(--blue-dark);
+    }
+
+    .claimed-stamp {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      padding: 4px 10px;
+      border: 3px solid #f08cae;
+      border-radius: 8px;
+      background: rgba(255, 240, 246, 0.94);
+      color: #c44774;
+      font-family: 'Pixelify Sans', monospace;
+      font-size: clamp(0.75rem, 2.2vw, 0.9rem);
+      font-weight: 700;
+      transform: rotate(8deg) scale(0.8);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .claimed-stamp.visible {
+      opacity: 1;
+      transform: rotate(8deg) scale(1);
+    }
+
+    .ticket-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Smooth Fade Curtain for Scene Transition */
+    .fade-curtain {
+      position: absolute;
+      inset: 0;
+      background: #13223d;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 8;
+      transition: opacity 0.55s ease;
+    }
+
+    .fade-curtain.active {
+      opacity: 1;
+    }
+
+    /* Floating Pixel Speech Bubble during Night Ride */
+    .ride-bubble {
+      position: absolute;
+      left: 50%;
+      top: 14%;
+      transform: translate(-50%, 6px) scale(0.95);
+      background: rgba(244, 250, 255, 0.97);
+      border: 3px solid #6db4e8;
+      border-radius: 12px;
+      padding: 8px 14px;
+      max-width: min(86%, 360px);
+      text-align: center;
+      box-shadow: 0 5px 0 rgba(25, 45, 78, 0.45);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 6;
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ride-bubble.visible {
+      opacity: 1;
+      pointer-events: auto;
+      cursor: pointer;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    .ride-bubble::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -9px;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-top: 8px solid #6db4e8;
+    }
+
+    .ride-bubble-speaker {
+      display: block;
+      font-family: 'Pixelify Sans', monospace;
+      font-size: clamp(0.68rem, 1.9vw, 0.78rem);
+      color: #4678a3;
+      margin-bottom: 2px;
+      font-weight: 700;
+    }
+
+    .ride-bubble-text {
+      display: block;
+      font-size: clamp(0.78rem, 2.2vw, 0.92rem);
+      color: #1f3c5c;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .ride-bubble-close {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: #dff0fd;
+      border: 1.5px solid #75b9ea;
+      font-family: 'Pixelify Sans', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #244b73;
+    }
+
+    /* Night Ride Controls Panel */
+    .ride-panel {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      background: #1f3559;
+      border: 3px solid #5da2d9;
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #e6f4ff;
+      box-shadow: 0 4px 0 #111f38;
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ride-panel.active {
+      display: flex;
+    }
+
+    .ride-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ride-status {
+      font-family: 'Pixelify Sans', monospace;
+      font-size: clamp(0.84rem, 2.3vw, 0.96rem);
+      color: #bfe4ff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ride-sub-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ride-mini-btn {
+      appearance: none;
+      border: 2px solid #5da2d9;
+      background: #274370;
+      color: #e6f4ff;
+      font-family: 'Pixelify Sans', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #111f38;
+    }
+
+    .ride-mini-btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .ride-controls-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .steer-btn {
+      appearance: none;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      border: 3px solid #75bff2;
+      background: linear-gradient(180deg, #9ed6fb 0%, #6cb5eb 100%);
+      color: #163354;
+      font-family: 'Pixelify Sans', monospace;
+      font-size: clamp(1.25rem, 4.5vw, 1.65rem);
+      font-weight: 700;
+      min-height: 56px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #3a7bb0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.08s ease, filter 0.12s ease;
+    }
+
+    .steer-btn span.steer-label {
+      font-size: clamp(0.84rem, 2.5vw, 0.98rem);
+    }
+
+    .steer-btn:hover {
+      filter: brightness(1.05);
+    }
+
+    .steer-btn.pressed,
+    .steer-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #3a7bb0;
+      filter: brightness(0.97);
+    }
+
+    .switch-btn {
+      appearance: none;
+      user-select: none;
+      -webkit-user-select: none;
+      border: 3px solid #f4a8c5;
+      background: linear-gradient(180deg, #ffe3ee 0%, #f9c2d7 100%);
+      color: #5b2841;
+      font-family: 'Pixelify Sans', monospace;
+      font-size: clamp(0.84rem, 2.4vw, 0.95rem);
+      font-weight: 700;
+      min-height: 56px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #c77696;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: transform 0.08s ease, filter 0.12s ease;
+    }
+
+    .switch-btn:hover {
+      filter: brightness(1.04);
+    }
+
+    .switch-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #c77696;
+    }
+
+    .ride-hint-center {
+      text-align: center;
+      font-size: clamp(0.72rem, 2vw, 0.82rem);
+      color: #b4d9f7;
+      font-weight: 700;
+      padding: 0 4px;
+      line-height: 1.35;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 560px) {
+      body { padding: 8px; }
+      .app-shell { padding: 10px; gap: 10px; border-width: 3px; }
+      .dialogue-box { padding: 11px 12px 10px; }
+      .bouquet-copy { text-align: center; }
+      .ticket-card::before, .ticket-card::after { display: none; }
+      .ride-controls-row { grid-template-columns: 1fr 1fr; }
+      .switch-btn { grid-column: 1 / -1; order: 3; min-height: 50px; }
+      .steer-btn { min-height: 62px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-sparkles" aria-hidden="true" id="bgSparkles"></div>
+
+  <main class="app-shell" id="appShell">
+    <!-- Top bar -->
+    <header class="top-bar">
+      <div class="title-pill">
+        <span id="titleEmoji">🍂</span>
+        <span id="titleText">Jumat Sore &amp; Kamu</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="soundBtn" aria-label="Mute atau nyalakan musik dan suara">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel">Musik</span>
+        </button>
+        <button type="button" class="icon-btn" id="restartTopBtn" title="Mulai ulang cerita">
+          ↺ Ulang
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 2D Pixel Art Scene -->
+    <section class="stage-wrap" id="stageWrap" aria-label="Layar game pixel art">
+      <canvas id="sceneCanvas" width="240" height="150"></canvas>
+      <div class="hint-chip" id="hintChip">✨ Klik layar untuk lanjut</div>
+
+      <!-- Night Ride Speech Bubble (1x Special Spot) -->
+      <div class="ride-bubble" id="rideBubble" role="button" tabindex="0" aria-live="polite" aria-label="Tutup percakapan">
+        <span class="ride-bubble-speaker" id="rideBubbleSpeaker">Fluttershy &amp; Mini Poodle</span>
+        <span class="ride-bubble-text" id="rideBubbleText">Akhirnya bisa keluar bareng...</span>
+        <span class="ride-bubble-close">Tap untuk tutup ✓</span>
+      </div>
+
+      <!-- Smooth Transition Curtain -->
+      <div class="fade-curtain" id="fadeCurtain"></div>
+
+      <!-- Intro Overlay -->
+      <div class="overlay-layer" id="startOverlay">
+        <div class="start-card">
+          <h1>Saat Musim Gugur</h1>
+          <p>
+            Jumat sore yang adem & tenang. Ada yang lagi capek belajar buat ujian dan ada yang kangen..
+          </p>
+          <button type="button" class="primary-btn" id="startBtn">
+            Mulai Cerita 💙
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Novel Dialogue Box -->
+    <section class="dialogue-box hidden" id="dialogueBox" aria-live="polite">
+      <div class="dialogue-header">
+        <span class="speaker-tag narrator" id="speakerTag">Narator</span>
+        <span class="step-counter" id="stepCounter">1 / 9</span>
+      </div>
+      <p class="dialogue-text" id="dialogueText"></p>
+      <div class="dialogue-footer">
+        <span class="tap-hint" id="tapHint">Klik layar atau tekan tombol Lanjut</span>
+        <button type="button" class="primary-btn" id="nextBtn">
+          Lanjut ▸
+        </button>
+      </div>
+    </section>
+
+    <!-- Surprise Bouquet Panel -->
+    <section class="bouquet-panel" id="bouquetPanel" aria-live="polite">
+      <div class="bouquet-row">
+        <canvas id="bouquetCanvas" width="48" height="48"></canvas>
+        <div class="bouquet-copy">
+          <h2>💐 Kejutan Buket!</h2>
+          <p>
+            "Tadaa! Buket mawar spesial buat kamu yang udah kerja keras untuk ujian hari ini. Semangat terus ujiannya, habis ini kita muter!"
+          </p>
+        </div>
+      </div>
+      <button type="button" class="primary-btn" id="openTicketBtn">
+        Buka Tiket Spesial 💌
+      </button>
+    </section>
+
+    <!-- Interactive Free Access Ticket Panel -->
+    <section class="ticket-panel" id="ticketPanel" aria-live="polite">
+      <div class="ticket-card" id="ticketCard">
+        <div class="ticket-inner-border">
+          <div class="claimed-stamp" id="claimedStamp">TERKLAIM ♥</div>
+          <div class="ticket-badge">★ TIKET AKSES BEBAS ★</div>
+
+          <div class="hug-stage" id="hugStage" title="Klik untuk pelukan ekstra!">
+            <canvas id="hugCanvas" width="120" height="76"></canvas>
+            <div class="hug-caption">✨ Tap gambar untuk pelukan &amp; taburan cinta ✨</div>
+          </div>
+
+          <h2 class="ticket-main-title">
+            Tiket Bebas Ketemu Terus, Nonton, Muter, Peluk
+          </h2>
+          <p class="ticket-sub">
+            Berlaku kapan saja begitu ujian selesai. Gak ada lagi halangan jarak waktunya main keluar, ketemu puas, dan pelukan sepuasnya!
+          </p>
+
+          <div class="ticket-meta">
+            <span class="meta-tag">Pemilik: Kamu &amp; Aku</span>
+            <span class="meta-tag">Berlaku: Selamanya</span>
+            <span class="meta-tag">Bonus: Bunga 💙</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticket-actions">
+        <button type="button" class="primary-btn" id="claimBtn">
+          Klaim Tiket 💙
+        </button>
+        <button type="button" class="secondary-btn" id="replayBtn">
+          Putar Ulang Cerita ↺
+        </button>
+      </div>
+    </section>
+
+    <!-- Night Ride Exploration Controls -->
+    <section class="ride-panel" id="ridePanel" aria-label="Kontrol jalan-jalan malam naik motor">
+      <div class="ride-hud">
+        <span class="ride-status" id="rideStatus">🛵 Muter Malam Ini • Santai</span>
+        <div class="ride-sub-actions">
+          <button type="button" class="ride-mini-btn" id="backToTicketBtn">🎟️ Tiket</button>
+          <button type="button" class="ride-mini-btn" id="rideReplayBtn">↺ Ulang</button>
+        </div>
+      </div>
+
+      <div class="ride-controls-row">
+        <button type="button" class="steer-btn" id="leftBtn" aria-label="Gerak ke kiri">
+          <span>&lt;</span>
+          <span class="steer-label">Kiri</span>
+        </button>
+        <button type="button" class="switch-btn" id="switchDriverBtn" aria-label="Gantian Nyetir">
+          <span>🔄</span>
+          <span>Gantian Nyetir</span>
+        </button>
+        <button type="button" class="steer-btn" id="rightBtn" aria-label="Gerak ke kanan">
+          <span class="steer-label">Kanan</span>
+          <span>&gt;</span>
+        </button>
+      </div>
+
+      <div class="ride-hint-center">
+        Tahan &lt; / &gt; atau panah ◀ ▶ untuk jalan-jalan • Klik Gantian Nyetir untuk tukar posisi
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================
+      // 1. Subtle Floating Backdrop Sparkles
+      // =========================================================
+      const bgSparklesEl = document.getElementById('bgSparkles');
+      for (let i = 0; i < 18; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'bg-dot';
+        dot.style.left = `${(i * 19 + 7) % 96}%`;
+        dot.style.top = `${(i * 23 + 11) % 92}%`;
+        dot.style.animationDelay = `${(i * 0.45) % 6}s`;
+        dot.style.animationDuration = `${5 + (i % 4)}s`;
+        bgSparklesEl.appendChild(dot);
+      }
+
+      // =========================================================
+      // 2. Gentle Web Audio Chimes & Lo-Fi BGM (No external assets)
+      // =========================================================
+      let audioCtx = null;
+      let soundEnabled = true;
+      let bgmMasterGain = null;
+      let bgmFilter = null;
+      let bgmStarted = false;
+      let bgmTimer = null;
+      let bgmStep = 0;
+
+      // Soothing 4-bar lo-fi progression: Fmaj7 -> Em7 -> Dm7 -> Cmaj7
+      const BGM_CHORDS = [
+        [174.61, 220.00, 261.63, 329.63], // Fmaj7
+        [164.81, 196.00, 246.94, 293.66], // Em7
+        [146.83, 174.61, 220.00, 261.63], // Dm7
+        [130.81, 164.81, 196.00, 246.94]  // Cmaj7
+      ];
+
+      // Gentle 32-step (8th note) melody in C major / pentatonic
+      const BGM_MELODY = [
+        523.25, null, 659.25, null, 587.33, 523.25, 440.00, null,
+        493.88, null, 587.33, null, 523.25, 493.88, 392.00, null,
+        440.00, null, 523.25, null, 587.33, 523.25, 440.00, null,
+        392.00, null, 493.88, 523.25, 659.25, null, null, null
+      ];
+
+      function ensureAudio(allowEvenIfMuted = false) {
+        if (!soundEnabled && !allowEvenIfMuted) return null;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          if (audioCtx && !bgmMasterGain) {
+            bgmFilter = audioCtx.createBiquadFilter();
+            bgmFilter.type = 'lowpass';
+            bgmFilter.frequency.value = 1250;
+            bgmFilter.Q.value = 0.7;
+
+            bgmMasterGain = audioCtx.createGain();
+            bgmMasterGain.gain.value = soundEnabled ? 0.55 : 0.0001;
+
+            bgmFilter.connect(bgmMasterGain);
+            bgmMasterGain.connect(audioCtx.destination);
+          }
+          return audioCtx;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function scheduleBgmNote(freq, duration, type, peakGain, whenOffset = 0) {
+        if (!audioCtx || !bgmFilter) return;
+        const t0 = audioCtx.currentTime + whenOffset;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t0);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.linearRampToValueAtTime(peakGain, t0 + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+        osc.connect(g);
+        g.connect(bgmFilter);
+        osc.start(t0);
+        osc.stop(t0 + duration + 0.05);
+      }
+
+      function tickBgm() {
+        if (!soundEnabled || !audioCtx || audioCtx.state !== 'running') return;
+        const step = bgmStep % 32;
+
+        // Warm chord pad every bar (every 8 steps)
+        if (step % 8 === 0) {
+          const chord = BGM_CHORDS[Math.floor(step / 8)];
+          chord.forEach((freq) => {
+            scheduleBgmNote(freq, 2.9, 'sine', 0.016, 0.01);
+          });
+        }
+
+        // Gentle soft-bell / lo-fi melody
+        const melFreq = BGM_MELODY[step];
+        if (melFreq) {
+          scheduleBgmNote(melFreq, 0.68, 'triangle', 0.022, 0.01);
+        }
+
+        // Subtle soft bass pulse on beat 1 & 5 of each bar
+        if (step % 4 === 0) {
+          const chord = BGM_CHORDS[Math.floor(step / 8)];
+          scheduleBgmNote(chord[0] * 0.5, 0.75, 'sine', 0.02, 0.01);
+        }
+
+        bgmStep = (bgmStep + 1) % 32;
+      }
+
+      function startBgm() {
+        const ctx = ensureAudio(true);
+        if (!ctx) return;
+        if (bgmMasterGain) {
+          const now = ctx.currentTime;
+          bgmMasterGain.gain.cancelScheduledValues(now);
+          bgmMasterGain.gain.setTargetAtTime(soundEnabled ? 0.55 : 0.0001, now, 0.08);
+        }
+        if (!bgmStarted) {
+          bgmStarted = true;
+          tickBgm();
+          bgmTimer = setInterval(tickBgm, 400); // ~75 BPM eighth notes
+        }
+      }
+
+      function syncBgmMute() {
+        if (!audioCtx || !bgmMasterGain) return;
+        const now = audioCtx.currentTime;
+        bgmMasterGain.gain.cancelScheduledValues(now);
+        bgmMasterGain.gain.setTargetAtTime(soundEnabled ? 0.55 : 0.0001, now, 0.06);
+      }
+
+      function playTone(freq, duration = 0.08, type = 'triangle', gainVal = 0.04, delay = 0) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime + delay;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (_) {}
+      }
+
+      function playClickChime() {
+        playTone(587.33, 0.07, 'sine', 0.035, 0);
+        playTone(783.99, 0.09, 'sine', 0.028, 0.04);
+      }
+
+      function playSurpriseFanfare() {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((n, idx) => playTone(n, 0.22, 'triangle', 0.045, idx * 0.09));
+      }
+
+      function playHeartPop() {
+        playTone(698.46, 0.08, 'sine', 0.04, 0);
+        playTone(880.0, 0.14, 'sine', 0.04, 0.05);
+      }
+
+      // =========================================================
+      // 3. Story Script (Warm, Romantic, Natural Indonesian)
+      // =========================================================
+      const STORY = [
+        {
+          speaker: 'Narator',
+          role: 'narrator',
+          mood: 'study',
+          poodleMood: 'attentive',
+          text: 'Jumat sore di musim gugur... Dari balik jendela kamar, daun-daun keemasan jatuh pelan diterpa angin senja.'
+        },
+        {
+          speaker: 'Narator',
+          role: 'narrator',
+          mood: 'study',
+          poodleMood: 'attentive',
+          text: 'Di sudut meja belajar, labu Halloween yang lucu menemani belajar, dan peralatan banyak yang masih terbuka.'
+        },
+        {
+          speaker: 'Fluttershy',
+          role: 'fluttershy',
+          mood: 'tired',
+          poodleMood: 'worried',
+          text: 'Huuuh... Mtk, Seni budaya, Sejarah... Capee banget, pengen istirahat udah gak kuat.'
+        },
+        {
+          speaker: 'Fluttershy',
+          role: 'fluttershy',
+          mood: 'wistful',
+          poodleMood: 'worried',
+          text: 'Udah sore.. Kangen banget rasanya... Pengen main keluar, ketemu langsung, terus pelukan lama-lama..'
+        },
+        {
+          speaker: 'Mini Poodle',
+          role: 'poodle',
+          mood: 'listening',
+          poodleMood: 'comfort',
+          text: 'Guk! *goyang ekor pelan* Jangan murung dong, Sayang.. aku duduk samping kamu yaa biar kamu nggak ngerasa sendirian.'
+        },
+        {
+          speaker: 'Mini Poodle',
+          role: 'poodle',
+          mood: 'blush',
+          poodleMood: 'love',
+          text: 'Kamu pasti capek banget, terus kamu pasti nahan kangen aku. Semangat sayang akuuu.'
+        },
+        {
+          speaker: 'Fluttershy',
+          role: 'fluttershy',
+          mood: 'happy',
+          poodleMood: 'love',
+          text: 'Hmmm... makasih ya udah selalu sabar nemenin dan nenangin aku. Liat kamu di sebelahku gini aja rasanya capekku langsung luntur setengah.'
+        },
+        {
+          speaker: 'Mini Poodle',
+          role: 'poodle',
+          mood: 'happy',
+          poodleMood: 'excited',
+          text: 'Nah, gitu dong senyum manisnya! Oh iya... karena kamu udah belajar, capekk.. aku punya hadiah kecil buat kamu. Tunggu yaa'
+        },
+        {
+          speaker: 'Fluttershy',
+          role: 'fluttershy',
+          mood: 'surprised',
+          poodleMood: 'excited',
+          text: 'Eh? Hadiah apa nih? Kok tiba-tiba banyak bintang kecil kelap-kelip di kamar...?'
+        }
+      ];
+
+      // =========================================================
+      // 4. DOM References & Game State
+      // =========================================================
+      const sceneCanvas = document.getElementById('sceneCanvas');
+      const ctx = sceneCanvas.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+
+      const bouquetCanvas = document.getElementById('bouquetCanvas');
+      const bCtx = bouquetCanvas.getContext('2d');
+      bCtx.imageSmoothingEnabled = false;
+
+      const hugCanvas = document.getElementById('hugCanvas');
+      const hCtx = hugCanvas.getContext('2d');
+      hCtx.imageSmoothingEnabled = false;
+
+      const appShell = document.getElementById('appShell');
+      const titleEmoji = document.getElementById('titleEmoji');
+      const titleText = document.getElementById('titleText');
+
+      const startOverlay = document.getElementById('startOverlay');
+      const startBtn = document.getElementById('startBtn');
+      const stageWrap = document.getElementById('stageWrap');
+      const hintChip = document.getElementById('hintChip');
+      const fadeCurtain = document.getElementById('fadeCurtain');
+      const rideBubble = document.getElementById('rideBubble');
+      const rideBubbleSpeaker = document.getElementById('rideBubbleSpeaker');
+      const rideBubbleText = document.getElementById('rideBubbleText');
+
+      const dialogueBox = document.getElementById('dialogueBox');
+      const speakerTag = document.getElementById('speakerTag');
+      const stepCounter = document.getElementById('stepCounter');
+      const dialogueText = document.getElementById('dialogueText');
+      const tapHint = document.getElementById('tapHint');
+      const nextBtn = document.getElementById('nextBtn');
+
+      const bouquetPanel = document.getElementById('bouquetPanel');
+      const openTicketBtn = document.getElementById('openTicketBtn');
+
+      const ticketPanel = document.getElementById('ticketPanel');
+      const hugStage = document.getElementById('hugStage');
+      const claimedStamp = document.getElementById('claimedStamp');
+      const claimBtn = document.getElementById('claimBtn');
+      const replayBtn = document.getElementById('replayBtn');
+
+      const ridePanel = document.getElementById('ridePanel');
+      const rideStatus = document.getElementById('rideStatus');
+      const leftBtn = document.getElementById('leftBtn');
+      const rightBtn = document.getElementById('rightBtn');
+      const switchDriverBtn = document.getElementById('switchDriverBtn');
+      const backToTicketBtn = document.getElementById('backToTicketBtn');
+      const rideReplayBtn = document.getElementById('rideReplayBtn');
+
+      const soundBtn = document.getElementById('soundBtn');
+      const soundIcon = document.getElementById('soundIcon');
+      const soundLabel = document.getElementById('soundLabel');
+      const restartTopBtn = document.getElementById('restartTopBtn');
+
+      const state = {
+        mode: 'intro', // 'intro' | 'story' | 'bouquet' | 'ticket' | 'nightride'
+        lineIndex: 0,
+        typedChars: 0,
+        isTyping: false,
+        typeTimer: null,
+        claimed: false,
+        transitioning: false,
+        hugPulse: 0,
+        hintText: '',
+        hintTimer: 0
+      };
+
+      // Night Ride World & Scooter State
+      const RIDE_WORLD_LEN = 960;
+      const SPECIAL_SPOT_X = 240;
+      const ride = {
+        worldX: 60,
+        vx: 0,
+        dir: 1, // 1 = right, -1 = left
+        driver: 'fluttershy', // 'fluttershy' | 'poodle'
+        wheelPhase: 0,
+        smokeTimer: 0,
+        inputLeft: false,
+        inputRight: false,
+        specialTriggered: false,
+        exhaust: [],
+        nightLeaves: Array.from({ length: 18 }, (_, i) => ({
+          x: (i * 19 + 11) % 240,
+          y: (i * 13 + 7) % 135,
+          vy: 7 + (i % 4) * 2.5,
+          vx: -4 - (i % 3) * 2,
+          phase: i * 0.85,
+          color: ['#eb7538', '#f2a944', '#d45136', '#f7c95c'][i % 4]
+        }))
+      };
+
+      // =========================================================
+      // 5. Pixel Particle Systems (Leaves, Twinkle Stars, Hearts)
+      // =========================================================
+      const leaves = Array.from({ length: 14 }, (_, i) => ({
+        x: 24 + ((i * 11) % 56),
+        y: 22 + ((i * 17) % 56),
+        vy: 6 + (i % 4) * 2.2,
+        phase: i * 0.9,
+        color: ['#eb7538', '#f2a944', '#d45136', '#f7c95c'][i % 4]
+      }));
+
+      const sceneStars = [];
+      const sceneHearts = [];
+      const hugHearts = [];
+
+      function spawnSceneStarBurst(count = 18) {
+        for (let i = 0; i < count; i++) {
+          sceneStars.push({
+            x: 16 + Math.random() * 208,
+            y: 12 + Math.random() * 115,
+            life: 1.4 + Math.random() * 1.8,
+            maxLife: 3.2,
+            phase: Math.random() * Math.PI * 2,
+            color: i % 3 === 0 ? '#ffffff' : i % 3 === 1 ? '#fff2a6' : '#8ed1fc'
+          });
+        }
+      }
+
+      function spawnSceneHeart(x, y, color = '#f48fb1') {
+        sceneHearts.push({
+          x,
+          y,
+          vy: -11 - Math.random() * 7,
+          vx: (Math.random() - 0.5) * 8,
+          life: 1.5,
+          color
+        });
+      }
+
+      function spawnHugHearts(count = 8) {
+        for (let i = 0; i < count; i++) {
+          hugHearts.push({
+            x: 34 + Math.random() * 52,
+            y: 24 + Math.random() * 22,
+            vy: -14 - Math.random() * 10,
+            vx: (Math.random() - 0.5) * 16,
+            life: 1.4 + Math.random() * 0.6,
+            color: i % 2 === 0 ? '#f48fb1' : '#7ec5f7'
+          });
+        }
+      }
+
+      // =========================================================
+      // 6. Crisp Pixel Drawing Primitives
+      // =========================================================
+      function px(c, x, y, w, h, color) {
+        c.fillStyle = color;
+        c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+      }
+
+      function drawPixelHeart(c, cx, cy, color, highlight = '#ffffff') {
+        const x = Math.round(cx);
+        const y = Math.round(cy);
+        c.fillStyle = color;
+        c.fillRect(x - 2, y - 1, 2, 2);
+        c.fillRect(x + 1, y - 1, 2, 2);
+        c.fillRect(x - 3, y, 7, 2);
+        c.fillRect(x - 2, y + 2, 5, 1);
+        c.fillRect(x - 1, y + 3, 3, 1);
+        c.fillRect(x, y + 4, 1, 1);
+        c.fillStyle = highlight;
+        c.fillRect(x - 2, y - 1, 1, 1);
+      }
+
+      function drawTwinkleStar(c, cx, cy, size, color) {
+        const x = Math.round(cx);
+        const y = Math.round(cy);
+        c.fillStyle = color;
+        if (size <= 1) {
+          c.fillRect(x, y, 1, 1);
+        } else if (size === 2) {
+          c.fillRect(x - 1, y, 3, 1);
+          c.fillRect(x, y - 1, 1, 3);
+        } else {
+          c.fillRect(x - 2, y, 5, 1);
+          c.fillRect(x, y - 2, 1, 5);
+          c.fillStyle = '#ffffff';
+          c.fillRect(x, y, 1, 1);
+        }
+      }
+
+      // =========================================================
+      // 7. Bedroom, Autumn Window & Desk Items
+      // =========================================================
+      function drawRoom(t) {
+        // Soft baby-blue wallpaper
+        px(ctx, 0, 0, 240, 106, '#d9effd');
+        for (let x = 0; x < 240; x += 12) {
+          px(ctx, x, 0, 4, 106, '#cee8fa');
+        }
+
+        // Subtle fairy-light garland along ceiling
+        px(ctx, 0, 6, 240, 1, '#96c5e8');
+        for (let x = 14; x < 232; x += 22) {
+          const glow = Math.sin(t * 2.5 + x) > 0;
+          px(ctx, x, 7, 2, 2, glow ? '#fff4b8' : '#bce2fc');
+          if (glow) px(ctx, x - 1, 6, 4, 1, 'rgba(255,244,184,0.45)');
+        }
+
+        // Wainscoting & baseboard
+        px(ctx, 0, 104, 240, 2, '#99c7e8');
+        px(ctx, 0, 106, 240, 10, '#eef7ff');
+        px(ctx, 0, 115, 240, 2, '#b0d7f2');
+
+        // Floor
+        px(ctx, 0, 117, 240, 33, '#c5e2f7');
+        for (let y = 123; y < 150; y += 8) {
+          px(ctx, 0, y, 240, 1, '#b6d8f2');
+        }
+
+        // Cozy baby-blue oval rug
+        px(ctx, 36, 121, 168, 22, '#9ecff2');
+        px(ctx, 42, 119, 156, 26, '#abd7f6');
+        px(ctx, 48, 121, 144, 22, '#e6f5ff');
+        px(ctx, 54, 123, 132, 18, '#d4ecfc');
+
+        // Framed little cloud-heart art on upper-right wall
+        px(ctx, 188, 24, 26, 22, '#88bfe8');
+        px(ctx, 190, 26, 22, 18, '#ffffff');
+        px(ctx, 192, 28, 18, 14, '#d9effd');
+        px(ctx, 196, 33, 10, 4, '#ffffff');
+        px(ctx, 198, 31, 6, 2, '#ffffff');
+        drawPixelHeart(ctx, 201, 36, '#f497b6');
+
+        // ---------------- Window (Autumn Friday Afternoon) ----------------
+        // Frame outer
+        px(ctx, 16, 16, 70, 68, '#8ec2e8');
+        px(ctx, 18, 18, 66, 64, '#ffffff');
+
+        // Autumn sky inside window (20..82, 20..80)
+        px(ctx, 20, 20, 62, 18, '#95c4e6');
+        px(ctx, 20, 38, 62, 16, '#c2d8e8');
+        px(ctx, 20, 54, 62, 14, '#f8d29d');
+        px(ctx, 20, 68, 62, 12, '#f5b378');
+
+        // Distant soft afternoon sun glow
+        px(ctx, 46, 56, 12, 12, '#ffe8b3');
+        px(ctx, 48, 58, 8, 8, '#fff5d6');
+
+        // Distant autumn tree canopy silhouettes
+        px(ctx, 20, 66, 16, 14, '#d97236');
+        px(ctx, 22, 62, 10, 5, '#eb9244');
+        px(ctx, 64, 64, 18, 16, '#c95c34');
+        px(ctx, 67, 60, 12, 5, '#e88a3e');
+        px(ctx, 34, 73, 32, 7, '#b55635');
+
+        // Falling autumn leaves clipped strictly to window glass
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(20, 20, 62, 60);
+        ctx.clip();
+        for (const leaf of leaves) {
+          const lx = leaf.x + Math.sin(t * 1.8 + leaf.phase) * 3.5;
+          const ly = leaf.y;
+          px(ctx, lx, ly, 3, 2, leaf.color);
+          px(ctx, lx + 1, ly + 1, 2, 1, '#ffd478');
+        }
+        ctx.restore();
+
+        // Window pane crossbars
+        px(ctx, 50, 20, 2, 60, '#ffffff');
+        px(ctx, 20, 49, 62, 2, '#ffffff');
+
+        // Soft baby-blue curtains
+        px(ctx, 14, 15, 11, 68, '#9ed1f5');
+        px(ctx, 16, 15, 3, 68, '#b9e0fa');
+        px(ctx, 22, 15, 3, 68, '#7ebae6');
+        px(ctx, 77, 15, 11, 68, '#9ed1f5');
+        px(ctx, 79, 15, 3, 68, '#b9e0fa');
+        px(ctx, 85, 15, 3, 68, '#7ebae6');
+        // Curtain tiebacks
+        px(ctx, 14, 54, 9, 3, '#67a9db');
+        px(ctx, 79, 54, 9, 3, '#67a9db');
+        // Curtain rod
+        px(ctx, 11, 13, 80, 3, '#72aee0');
+        px(ctx, 10, 12, 3, 5, '#5992c4');
+        px(ctx, 89, 12, 3, 5, '#5992c4');
+
+        // Windowsill
+        px(ctx, 13, 82, 76, 4, '#ffffff');
+        px(ctx, 14, 86, 74, 2, '#9ec9ea');
+
+        // Gentle afternoon sunlight slant into the room
+        ctx.fillStyle = 'rgba(255, 236, 190, 0.13)';
+        ctx.beginPath();
+        ctx.moveTo(20, 82);
+        ctx.lineTo(82, 82);
+        ctx.lineTo(132, 136);
+        ctx.lineTo(44, 136);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawDeskAndItems() {
+        // Desk back legs
+        px(ctx, 136, 92, 5, 32, '#8abce3');
+        px(ctx, 218, 92, 5, 32, '#8abce3');
+
+        // Desk drawers / side panel
+        px(ctx, 184, 91, 34, 22, '#e3f3fe');
+        px(ctx, 186, 93, 30, 8, '#ffffff');
+        px(ctx, 186, 103, 30, 8, '#ffffff');
+        px(ctx, 199, 96, 4, 2, '#7db7e3');
+        px(ctx, 199, 106, 4, 2, '#7db7e3');
+
+        // Desk front legs
+        px(ctx, 132, 90, 6, 36, '#a5d2f2');
+        px(ctx, 220, 90, 6, 36, '#a5d2f2');
+
+        // Tabletop
+        px(ctx, 128, 86, 102, 5, '#ffffff');
+        px(ctx, 128, 90, 102, 3, '#9ac9eb');
+        px(ctx, 130, 85, 98, 2, '#eef8ff');
+
+        // ---- 1. Open Sketchbook (Art Exam) ----
+        px(ctx, 136, 79, 34, 8, '#7ab5e3'); // cover
+        px(ctx, 138, 77, 14, 8, '#fffdf5'); // left page
+        px(ctx, 153, 77, 15, 8, '#fffaf0'); // right page
+        px(ctx, 152, 77, 1, 8, '#c5dcef');  // spine crease
+        // Tiny watercolor sketch doodles on pages
+        px(ctx, 141, 79, 6, 1, '#9fc7e8');
+        px(ctx, 141, 81, 8, 1, '#f497b6');
+        px(ctx, 142, 83, 5, 1, '#84cca3');
+        px(ctx, 156, 79, 8, 4, '#bce2fa');
+        px(ctx, 158, 80, 4, 2, '#f9d776');
+
+        // ---- 2. Watercolor Palette & Brushes ----
+        // Palette base
+        px(ctx, 173, 81, 18, 6, '#ffffff');
+        px(ctx, 174, 80, 16, 1, '#d2e8f7');
+        px(ctx, 173, 86, 18, 1, '#b5d6ef');
+        // Paint dots
+        px(ctx, 175, 82, 3, 2, '#70bdf5'); // baby blue
+        px(ctx, 179, 82, 3, 2, '#f599bc'); // pink
+        px(ctx, 183, 82, 3, 2, '#fae06b'); // yellow
+        px(ctx, 187, 82, 2, 2, '#86d9b3'); // mint
+        // Brush resting diagonally
+        px(ctx, 169, 84, 8, 1, '#b57b4c');
+        px(ctx, 177, 84, 2, 1, '#c7d9e8');
+        px(ctx, 179, 84, 2, 1, '#70bdf5');
+        // Tiny water cup with extra brush
+        px(ctx, 193, 77, 7, 9, '#a9d6f7');
+        px(ctx, 194, 78, 5, 6, '#76bef2');
+        px(ctx, 195, 72, 1, 7, '#b57b4c');
+        px(ctx, 197, 73, 1, 6, '#8f613c');
+
+        // ---- 3. Cute Mini Pixel Halloween Pumpkin ----
+        // Positioned at corner of the desk (204..220)
+        // Stem
+        px(ctx, 211, 70, 3, 3, '#63944b');
+        px(ctx, 213, 69, 2, 2, '#78ab5c');
+        // Pumpkin body
+        px(ctx, 206, 73, 13, 12, '#f2822e');
+        px(ctx, 204, 75, 17, 8, '#f2822e');
+        // Ribbing & highlight
+        px(ctx, 208, 73, 2, 12, '#ffa654');
+        px(ctx, 212, 73, 2, 12, '#ffa654');
+        px(ctx, 216, 74, 2, 10, '#d6641d');
+        px(ctx, 205, 83, 15, 2, '#c95816');
+        // Cute kawaii pumpkin face
+        px(ctx, 208, 77, 2, 2, '#4a2511');
+        px(ctx, 215, 77, 2, 2, '#4a2511');
+        px(ctx, 211, 80, 3, 1, '#4a2511');
+        px(ctx, 210, 79, 1, 1, '#4a2511');
+        px(ctx, 214, 79, 1, 1, '#4a2511');
+      }
+
+      // =========================================================
+      // 8. Pixel Art Characters: Fluttershy & Mini Poodle
+      // =========================================================
+      function drawFluttershy(c, ox, oy, mood, t, blink) {
+        const bob = Math.round(Math.sin(t * 2.2) * 0.7);
+        const y = oy + bob;
+        const x = ox;
+
+        // Soft chair/cushion behind Fluttershy (only in main room if ox > 80)
+        if (c === ctx) {
+          px(c, x + 6, oy + 26, 24, 12, '#99ccf2');
+          px(c, x + 8, oy + 24, 20, 4, '#bce2fc');
+          px(c, x + 24, oy + 14, 6, 16, '#8ac2eb');
+        }
+
+        // Flowing pastel pink tail (behind)
+        px(c, x + 25, y + 21, 7, 10, '#f7adc9');
+        px(c, x + 28, y + 23, 5, 9, '#ffd4e5');
+        px(c, x + 26, y + 29, 6, 4, '#dc80a4');
+
+        // Back hooves & sitting body (butter yellow)
+        px(c, x + 11, y + 18, 15, 13, '#fff099');
+        px(c, x + 13, y + 29, 14, 4, '#ebd46a');
+        // Front legs reaching gracefully toward the left/desk
+        px(c, x + 9, y + 24, 5, 10, '#fff099');
+        px(c, x + 14, y + 25, 5, 9, '#f7e47e');
+        px(c, x + 8, y + 32, 6, 2, '#e3ca59');
+        px(c, x + 14, y + 32, 5, 2, '#d9be4c');
+
+        // Cute tiny butterfly cutie mark hint on flank
+        px(c, x + 21, y + 23, 2, 2, '#f48fb1');
+        px(c, x + 22, y + 24, 2, 1, '#5ec2ba');
+
+        // Folded pegasus wing
+        px(c, x + 16, y + 18, 8, 6, '#fff6ba');
+        px(c, x + 17, y + 20, 6, 3, '#ebd46a');
+
+        // Neck
+        px(c, x + 11, y + 14, 7, 6, '#fff099');
+
+        // Head (facing left toward Mini Poodle)
+        px(c, x + 4, y + 3, 18, 14, '#fff099');
+        px(c, x + 2, y + 7, 4, 8, '#fff099'); // cute muzzle
+        px(c, x + 3, y + 14, 17, 3, '#ebd46a');
+        // Ear
+        px(c, x + 15, y, 4, 5, '#fff099');
+        px(c, x + 16, y + 1, 2, 3, '#f7c5d8');
+
+        // Flowing pink mane (sweeping bangs & long locks)
+        px(c, x + 5, y + 1, 14, 4, '#f7adc9');
+        px(c, x + 3, y + 3, 5, 5, '#ffd4e5'); // front bang curl
+        px(c, x + 15, y + 3, 9, 16, '#f7adc9'); // side mane cascading down
+        px(c, x + 18, y + 6, 6, 14, '#ffd4e5');
+        px(c, x + 17, y + 15, 7, 7, '#de82a6');
+
+        // Eyes & expressions
+        if (blink || mood === 'happy' || mood === 'love') {
+          // Happy curved eyes
+          px(c, x + 6, y + 9, 4, 1, '#316e6b');
+          px(c, x + 7, y + 8, 2, 1, '#316e6b');
+        } else if (mood === 'tired') {
+          // Half-lidded tired eyes
+          px(c, x + 6, y + 8, 5, 2, '#c9ab4b');
+          px(c, x + 6, y + 10, 4, 2, '#3ba69e');
+          px(c, x + 7, y + 10, 1, 1, '#ffffff');
+        } else {
+          // Big sparkling teal eyes
+          px(c, x + 6, y + 7, 5, 5, '#ffffff');
+          px(c, x + 6, y + 8, 4, 4, '#3ba69e');
+          px(c, x + 6, y + 9, 3, 2, '#215c58');
+          px(c, x + 8, y + 8, 1, 1, '#ffffff');
+          px(c, x + 6, y + 7, 5, 1, '#38474f'); // upper lash
+        }
+
+        // Blush & mouth
+        if (mood === 'blush' || mood === 'happy' || mood === 'surprised' || mood === 'love') {
+          px(c, x + 10, y + 12, 3, 2, '#f79ab8');
+        }
+        if (mood === 'tired' || mood === 'wistful') {
+          px(c, x + 3, y + 12, 3, 1, '#a6823c');
+        } else if (mood === 'surprised') {
+          px(c, x + 3, y + 12, 2, 2, '#d47493');
+        } else {
+          px(c, x + 3, y + 12, 3, 1, '#a67653');
+          px(c, x + 2, y + 11, 1, 1, '#a67653');
+        }
+
+        // Cute tiny sweat drop when tired
+        if (mood === 'tired' && Math.floor(t * 2) % 2 === 0) {
+          px(c, x + 13, y + 4, 2, 3, '#9ad7ff');
+          px(c, x + 13, y + 4, 1, 1, '#ffffff');
+        }
+      }
+
+      function drawMiniPoodle(c, ox, oy, mood, t, blink, holdingBouquet = false) {
+        const hop = mood === 'excited' ? Math.abs(Math.round(Math.sin(t * 5) * 2)) : 0;
+        const bob = Math.round(Math.sin(t * 2.6 + 1) * 0.6) - hop;
+        const x = ox;
+        const y = oy + bob;
+
+        // Wagging fluffy pom-pom tail on the left
+        const wag = Math.round(Math.sin(t * (mood === 'excited' || mood === 'love' ? 10 : 4.5)) * 1.5);
+        px(c, x + 1, y + 16 + wag, 5, 5, '#fffcf5');
+        px(c, x + 2, y + 17 + wag, 4, 3, '#efe2cc');
+
+        // Fluffy sitting body (white/cream)
+        px(c, x + 5, y + 14, 13, 12, '#f9f1e2');
+        px(c, x + 6, y + 15, 11, 9, '#fffcf5');
+        px(c, x + 5, y + 23, 12, 3, '#e3d2b6');
+
+        // Cute paws
+        px(c, x + 13, y + 23, 5, 4, '#fffcf5');
+        px(c, x + 8, y + 24, 4, 3, '#f3e7d2');
+
+        // Baby-blue ribbon collar!
+        px(c, x + 9, y + 14, 10, 2, '#6cb8ed');
+        px(c, x + 16, y + 15, 3, 3, '#4e9bd4');
+
+        // Fluffy poodle topknot crown
+        px(c, x + 8, y + 1, 11, 4, '#fffcf5');
+        px(c, x + 9, y, 9, 2, '#ffffff');
+
+        // Head base
+        px(c, x + 7, y + 4, 14, 11, '#f9f1e2');
+        px(c, x + 19, y + 8, 5, 5, '#fffcf5'); // snout facing right
+
+        // Fluffy curly hanging poodle ears
+        px(c, x + 5, y + 5, 5, 10, '#efe2cc');
+        px(c, x + 4, y + 7, 4, 7, '#e2d0b4');
+        px(c, x + 15, y + 6, 4, 8, '#f5ebd9');
+
+        // Eyes & Nose
+        if (blink || mood === 'love') {
+          px(c, x + 15, y + 8, 3, 1, '#3e2b1d');
+          px(c, x + 16, y + 7, 1, 1, '#3e2b1d');
+        } else {
+          px(c, x + 15, y + 7, 3, 3, '#3b281a');
+          px(c, x + 16, y + 7, 1, 1, '#ffffff');
+        }
+        // Cute little nose
+        px(c, x + 22, y + 9, 2, 2, '#4a3324');
+        // Smile / blush
+        px(c, x + 12, y + 11, 2, 1, '#f7a6be');
+        if (mood === 'love' || mood === 'excited' || mood === 'comfort') {
+          px(c, x + 20, y + 12, 2, 1, '#d97b96');
+        }
+
+        // If holding the baby-blue rose bouquet in the scene
+        if (holdingBouquet) {
+          // Wrapper cone
+          px(c, x + 23, y + 14, 6, 7, '#ffffff');
+          px(c, x + 24, y + 15, 4, 6, '#d9effd');
+          px(c, x + 25, y + 19, 3, 2, '#6cb8ed'); // ribbon
+          // Leaves
+          px(c, x + 22, y + 11, 8, 3, '#7ac493');
+          // Baby-blue roses!
+          px(c, x + 21, y + 9, 4, 4, '#83caf7');
+          px(c, x + 22, y + 10, 2, 2, '#d1eeff');
+          px(c, x + 26, y + 8, 4, 4, '#6bb8eb');
+          px(c, x + 27, y + 9, 2, 2, '#c2e7ff');
+          px(c, x + 24, y + 6, 4, 4, '#9dd8fc');
+          px(c, x + 25, y + 7, 2, 2, '#ffffff');
+        }
+      }
+
+      // =========================================================
+      // 9. Standalone Pixel Bouquet Canvas (48x48)
+      // =========================================================
+      function drawDetailedBouquet(t) {
+        bCtx.clearRect(0, 0, 48, 48);
+
+        const floatY = Math.round(Math.sin(t * 2.8) * 1.2);
+
+        // Soft glow backdrop
+        bCtx.fillStyle = 'rgba(155, 211, 247, 0.25)';
+        bCtx.fillRect(10, 10 + floatY, 28, 28);
+
+        // Bouquet wrapping paper cone
+        px(bCtx, 14, 21 + floatY, 20, 8, '#eef8ff');
+        px(bCtx, 16, 28 + floatY, 16, 6, '#d4ecfc');
+        px(bCtx, 18, 34 + floatY, 12, 5, '#b8e0fa');
+        px(bCtx, 20, 39 + floatY, 8, 4, '#9ed1f5');
+        // Paper rim highlights
+        px(bCtx, 13, 19 + floatY, 22, 3, '#ffffff');
+
+        // Ribbon bow
+        px(bCtx, 19, 31 + floatY, 10, 3, '#5da8e0');
+        px(bCtx, 17, 30 + floatY, 4, 4, '#7ac2f5');
+        px(bCtx, 27, 30 + floatY, 4, 4, '#7ac2f5');
+        px(bCtx, 22, 30 + floatY, 4, 4, '#3d86bd');
+        px(bCtx, 20, 34 + floatY, 2, 5, '#5da8e0');
+        px(bCtx, 26, 34 + floatY, 2, 5, '#5da8e0');
+
+        // Soft green leaves
+        const leafCoords = [[12,15],[31,15],[15,10],[28,10],[21,7]];
+        for (const [lx, ly] of leafCoords) {
+          px(bCtx, lx, ly + floatY, 5, 4, '#6fb88a');
+          px(bCtx, lx + 1, ly + 1 + floatY, 3, 2, '#91d4a9');
+        }
+
+        // Helper for a crisp pixel rose
+        function rose(rx, ry, dark, mid, light) {
+          const y = ry + floatY;
+          px(bCtx, rx + 1, y, 6, 1, dark);
+          px(bCtx, rx, y + 1, 8, 5, mid);
+          px(bCtx, rx + 1, y + 6, 6, 1, dark);
+          px(bCtx, rx + 2, y + 2, 4, 3, light);
+          px(bCtx, rx + 3, y + 3, 2, 1, '#ffffff');
+          px(bCtx, rx + 1, y + 4, 2, 1, dark);
+        }
+
+        // Cluster of soft baby-blue roses
+        rose(14, 12, '#4f96cf', '#83c7f7', '#bfe6ff');
+        rose(26, 12, '#4f96cf', '#7bc2f5', '#bae3ff');
+        rose(20, 8,  '#59a0d9', '#9ad5fc', '#dcf2ff');
+        rose(16, 17, '#4a8ec4', '#70baf0', '#b3e0ff');
+        rose(24, 17, '#4a8ec4', '#85caf8', '#c7e9ff');
+        rose(20, 14, '#59a0d9', '#a6dcff', '#e8f7ff');
+
+        // Twinkling stars around the bouquet
+        const tw = Math.floor(t * 3) % 2;
+        drawTwinkleStar(bCtx, 8, 10, tw ? 2 : 1, '#ffffff');
+        drawTwinkleStar(bCtx, 39, 12, tw ? 1 : 2, '#fff1a8');
+        drawTwinkleStar(bCtx, 10, 32, tw ? 1 : 2, '#91d2fc');
+        drawTwinkleStar(bCtx, 38, 30, tw ? 2 : 1, '#ffffff');
+      }
+
+      // =========================================================
+      // 10. Pixel Art Hugging Illustration (120x76)
+      // =========================================================
+      function drawHugScene(t, dt) {
+        hCtx.clearRect(0, 0, 120, 76);
+
+        // Soft dreamy baby-blue backdrop with pixel stars
+        px(hCtx, 0, 0, 120, 76, '#e2f3fe');
+        px(hCtx, 0, 54, 120, 22, '#cce8fa');
+        px(hCtx, 18, 56, 84, 14, '#b8dff8');
+
+        // Subtle twinkling stars
+        const sPhase = Math.floor(t * 2.5) % 2;
+        drawTwinkleStar(hCtx, 14, 14, sPhase ? 2 : 1, '#ffffff');
+        drawTwinkleStar(hCtx, 105, 16, sPhase ? 1 : 2, '#fff1a8');
+        drawTwinkleStar(hCtx, 22, 34, sPhase ? 1 : 2, '#8ed0fc');
+        drawTwinkleStar(hCtx, 98, 38, sPhase ? 2 : 1, '#ffffff');
+
+        // Pulse bounce when user taps!
+        if (state.hugPulse > 0) {
+          state.hugPulse = Math.max(0, state.hugPulse - dt * 3.5);
+        }
+        const hugSqueeze = Math.round(Math.sin(t * 3.2) * 0.6) - Math.round(state.hugPulse * 2);
+
+        // ---- Fluttershy (left-center, leaning warmly right) ----
+        const fx = 34 + (state.hugPulse > 0.2 ? 1 : 0);
+        const fy = 22 + hugSqueeze;
+
+        // Pink tail
+        px(hCtx, fx - 5, fy + 24, 7, 9, '#f7adc9');
+        px(hCtx, fx - 4, fy + 26, 4, 6, '#ffd4e5');
+
+        // Yellow body
+        px(hCtx, fx + 1, fy + 20, 15, 14, '#fff099');
+        px(hCtx, fx + 2, fy + 31, 13, 4, '#ebd46a');
+        // Wing
+        px(hCtx, fx + 3, fy + 21, 7, 5, '#fff7c2');
+        // Mane back
+        px(hCtx, fx, fy + 7, 8, 17, '#f7adc9');
+        px(hCtx, fx + 1, fy + 9, 5, 13, '#ffd4e5');
+
+        // Head leaning right
+        px(hCtx, fx + 5, fy + 6, 17, 14, '#fff099');
+        px(hCtx, fx + 20, fy + 10, 3, 7, '#fff099');
+        px(hCtx, fx + 6, fy + 3, 4, 4, '#fff099'); // ear
+        px(hCtx, fx + 7, fy + 4, 2, 2, '#f7c5d8');
+
+        // Flowing pink top mane
+        px(hCtx, fx + 6, fy + 4, 14, 4, '#f7adc9');
+        px(hCtx, fx + 16, fy + 5, 6, 5, '#ffd4e5');
+
+        // Happy closed eyes & rosy cheek
+        px(hCtx, fx + 13, fy + 12, 4, 1, '#316e6b');
+        px(hCtx, fx + 14, fy + 11, 2, 1, '#316e6b');
+        px(hCtx, fx + 11, fy + 14, 3, 2, '#f79ab8');
+        px(hCtx, fx + 18, fy + 15, 2, 1, '#a67653');
+
+        // ---- Mini Poodle (right-center, nestled happily left) ----
+        const pxX = 58 - (state.hugPulse > 0.2 ? 1 : 0);
+        const pyY = 26 + hugSqueeze;
+
+        // Wagging pom-pom tail
+        const wag = Math.round(Math.sin(t * 7) * 1.2);
+        px(hCtx, pxX + 21, pyY + 20 + wag, 5, 5, '#fffcf5');
+        px(hCtx, pxX + 22, pyY + 21 + wag, 3, 3, '#efe2cc');
+
+        // Fluffy cream body
+        px(hCtx, pxX + 5, pyY + 15, 16, 15, '#f9f1e2');
+        px(hCtx, pxX + 7, pyY + 16, 12, 12, '#fffcf5');
+
+        // Baby blue ribbon
+        px(hCtx, pxX + 6, pyY + 15, 11, 2, '#6cb8ed');
+
+        // Poofy poodle head leaning left into Fluttershy
+        px(hCtx, pxX + 4, pyY + 2, 12, 4, '#fffcf5');
+        px(hCtx, pxX + 3, pyY + 5, 14, 11, '#f9f1e2');
+        px(hCtx, pxX, pyY + 8, 4, 5, '#fffcf5'); // snout facing left
+        px(hCtx, pxX, pyY + 9, 2, 2, '#4a3324'); // nose
+
+        // Fluffy ears
+        px(hCtx, pxX + 12, pyY + 6, 5, 10, '#efe2cc');
+        px(hCtx, pxX + 14, pyY + 8, 4, 7, '#e2d0b4');
+
+        // Happy closed eye & pink blush
+        px(hCtx, pxX + 5, pyY + 9, 3, 1, '#3e2b1d');
+        px(hCtx, pxX + 6, pyY + 8, 1, 1, '#3e2b1d');
+        px(hCtx, pxX + 8, pyY + 11, 3, 2, '#f7a6be');
+
+        // ---- Hugging arms/hooves overlapping warmly ----
+        // Fluttershy's front yellow hoof wrapped around Poodle
+        px(hCtx, fx + 15, fy + 23, 11, 4, '#fff099');
+        px(hCtx, fx + 24, fy + 24, 3, 3, '#ebd46a');
+        // Poodle's fluffy paw tucked up on Fluttershy
+        px(hCtx, pxX + 1, pyY + 18, 6, 4, '#ffffff');
+        px(hCtx, pxX + 2, pyY + 21, 5, 1, '#e3d2b6');
+
+        // Floating big love heart right above their heads
+        const heartBob = Math.round(Math.sin(t * 3.5) * 1.5);
+        drawPixelHeart(hCtx, 58, 13 + heartBob, '#f47ca6');
+
+        // Extra tapped burst hearts
+        for (let i = hugHearts.length - 1; i >= 0; i--) {
+          const h = hugHearts[i];
+          h.x += h.vx * dt;
+          h.y += h.vy * dt;
+          h.life -= dt;
+          if (h.life <= 0) {
+            hugHearts.splice(i, 1);
+            continue;
+          }
+          drawPixelHeart(hCtx, h.x, h.y, h.color);
+        }
+      }
+
+      // =========================================================
+      // 11. Night Ride (2D Parallax Side-Scrolling Exploration)
+      // =========================================================
+      function showRideBubble(speaker, text) {
+        rideBubbleSpeaker.textContent = speaker;
+        rideBubbleText.textContent = text;
+        rideBubble.classList.add('visible');
+      }
+
+      function closeRideBubble() {
+        rideBubble.classList.remove('visible');
+      }
+
+      function wrapRelX(wx) {
+        let rel = wx - ride.worldX;
+        if (rel > RIDE_WORLD_LEN / 2) rel -= RIDE_WORLD_LEN;
+        if (rel < -RIDE_WORLD_LEN / 2) rel += RIDE_WORLD_LEN;
+        return 120 + rel;
+      }
+
+      function updateNightRide(dt, t) {
+        const accel = 210;
+        const maxSpeed = 74;
+        let targetVx = 0;
+        if (ride.inputLeft && !ride.inputRight) targetVx = -maxSpeed;
+        if (ride.inputRight && !ride.inputLeft) targetVx = maxSpeed;
+
+        if (ride.vx < targetVx) {
+          ride.vx = Math.min(targetVx, ride.vx + accel * dt);
+        } else if (ride.vx > targetVx) {
+          ride.vx = Math.max(targetVx, ride.vx - accel * dt);
+        }
+
+        if (Math.abs(ride.vx) > 2) {
+          ride.dir = ride.vx > 0 ? 1 : -1;
+        }
+
+        ride.worldX = ((ride.worldX + ride.vx * dt) % RIDE_WORLD_LEN + RIDE_WORLD_LEN) % RIDE_WORLD_LEN;
+        ride.wheelPhase += Math.abs(ride.vx) * dt * 0.28;
+
+        // Exhaust smoke particles when riding
+        if (Math.abs(ride.vx) > 8) {
+          ride.smokeTimer -= dt;
+          if (ride.smokeTimer <= 0) {
+            ride.smokeTimer = 0.085;
+            ride.exhaust.push({
+              x: 120 - ride.dir * 20,
+              y: 124 + (Math.random() - 0.5) * 2,
+              vx: -ride.dir * (14 + Math.random() * 8),
+              vy: -6 - Math.random() * 6,
+              life: 0.65,
+              maxLife: 0.65
+            });
+          }
+        }
+
+        for (let i = ride.exhaust.length - 1; i >= 0; i--) {
+          const p = ride.exhaust[i];
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.life -= dt;
+          if (p.life <= 0) ride.exhaust.splice(i, 1);
+        }
+
+        // Falling night autumn leaves
+        for (const leaf of ride.nightLeaves) {
+          leaf.y += leaf.vy * dt;
+          leaf.x += (leaf.vx - ride.vx * 0.45) * dt;
+          if (leaf.y > 142) {
+            leaf.y = -4;
+            leaf.x = Math.random() * 240;
+          }
+          if (leaf.x < -6) leaf.x += 250;
+          if (leaf.x > 246) leaf.x -= 250;
+        }
+
+        // One-time special spot conversation trigger under the aesthetic streetlight
+        if (!ride.specialTriggered) {
+          const diff = Math.abs(ride.worldX - SPECIAL_SPOT_X);
+          const dist = Math.min(diff, RIDE_WORLD_LEN - diff);
+          if (dist < 22) {
+            ride.specialTriggered = true;
+            showRideBubble(
+              'Fluttershy & Mini Poodle',
+              'Akhirnya bisa keluar bareng di bawah lampu jalan ini... Dingin tapi seneng banget! Makasih udah nemenin ujian ya 💙'
+            );
+            spawnSceneHeart(114, 76, '#f48fb1');
+            spawnSceneHeart(128, 72, '#8ed1fc');
+            spawnSceneStarBurst(16);
+            playSurpriseFanfare();
+          }
+        }
+
+        // Update HUD status text with current driver
+        const driverLabel = ride.driver === 'fluttershy' ? 'Fluttershy' : 'Mini Poodle';
+        rideStatus.textContent = Math.abs(ride.vx) > 6
+          ? `🛵 Melaju • Supir: ${driverLabel}`
+          : `🛵 Santai • Supir: ${driverLabel}`;
+      }
+
+      function drawStreetlight(sx, hasWarmGlow = true) {
+        if (sx < -30 || sx > 270) return;
+        // Warm glow cone onto sidewalk and road
+        if (hasWarmGlow) {
+          ctx.fillStyle = 'rgba(255, 224, 145, 0.14)';
+          ctx.beginPath();
+          ctx.moveTo(sx - 2, 46);
+          ctx.lineTo(sx + 2, 46);
+          ctx.lineTo(sx + 24, 128);
+          ctx.lineTo(sx - 24, 128);
+          ctx.closePath();
+          ctx.fill();
+        }
+        // Lamp post
+        px(ctx, sx - 1, 46, 2, 60, '#2c486e');
+        px(ctx, sx - 3, 102, 6, 4, '#3a5c8a');
+        px(ctx, sx - 4, 44, 8, 3, '#3a5c8a');
+        // Glowing lantern head
+        px(ctx, sx - 3, 47, 6, 5, '#ffe799');
+        px(ctx, sx - 2, 48, 4, 3, '#fff9db');
+      }
+
+      function drawSidewalkPumpkin(sx, sy = 98) {
+        if (sx < -20 || sx > 260) return;
+        px(ctx, sx + 2, sy - 2, 2, 2, '#5c8f47');
+        px(ctx, sx, sy, 7, 6, '#ed7d2b');
+        px(ctx, sx + 2, sy, 3, 6, '#ffa454');
+        // Glowing jack-o-lantern eyes
+        px(ctx, sx + 1, sy + 2, 1, 1, '#fff199');
+        px(ctx, sx + 5, sy + 2, 1, 1, '#fff199');
+        px(ctx, sx + 2, sy + 4, 3, 1, '#ffe47a');
+      }
+
+      function drawScooterAndRiders(t) {
+        const moving = Math.abs(ride.vx) > 6;
+        const speedNorm = Math.min(1, Math.abs(ride.vx) / 74);
+        const bounce = moving ? Math.round(Math.sin(t * 22) * 0.7) : Math.round(Math.sin(t * 2.5) * 0.4);
+        const cx = 120;
+        const cy = 124 + bounce;
+
+        // Soft ground shadow under scooter
+        px(ctx, cx - 18, 130, 36, 3, 'rgba(12, 22, 40, 0.5)');
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(ride.dir, 1);
+
+        // Warm headlight beam forward
+        ctx.fillStyle = 'rgba(255, 240, 175, 0.19)';
+        ctx.beginPath();
+        ctx.moveTo(15, -10);
+        ctx.lineTo(74, -2);
+        ctx.lineTo(74, 10);
+        ctx.lineTo(15, -4);
+        ctx.closePath();
+        ctx.fill();
+
+        // Exhaust pipe
+        px(ctx, -19, 1, 8, 3, '#7b98b8');
+        px(ctx, -20, 2, 2, 2, '#556e8c');
+
+        // Scooter rear & body (baby blue classic Vespa!)
+        px(ctx, -16, -6, 17, 8, '#7cc4f5');
+        px(ctx, -15, -8, 12, 3, '#a8dcff');
+        px(ctx, -17, -1, 18, 3, '#5296cc');
+        // Floorboard & front shield
+        px(ctx, -4, 0, 14, 3, '#d7eeff');
+        px(ctx, 8, -12, 6, 13, '#7cc4f5');
+        px(ctx, 11, -11, 3, 10, '#a8dcff');
+        // Front fender
+        px(ctx, 9, -2, 8, 4, '#62aae0');
+
+        // Handlebar & round headlight
+        px(ctx, 7, -15, 4, 3, '#d7eeff');
+        px(ctx, 5, -16, 4, 2, '#4a6b8f');
+        px(ctx, 12, -13, 3, 4, '#fff4b0');
+        px(ctx, 14, -12, 1, 2, '#ffffff');
+        // Taillight
+        px(ctx, -17, -6, 2, 3, '#ff6b8b');
+
+        // Cream tandem seat
+        px(ctx, -14, -10, 15, 3, '#fff6e3');
+        px(ctx, -13, -11, 13, 1, '#ffffff');
+
+        // Spinning wheels (rear & front)
+        const spokeAlt = Math.floor(ride.wheelPhase) % 2 === 0;
+        function drawWheel(wx, wy) {
+          px(ctx, wx - 4, wy - 4, 8, 8, '#19263b');
+          px(ctx, wx - 3, wy - 3, 6, 6, '#e1f2ff');
+          px(ctx, wx - 2, wy - 2, 4, 4, '#8dbbe0');
+          if (spokeAlt) {
+            px(ctx, wx - 2, wy, 4, 1, '#263e61');
+            px(ctx, wx, wy - 2, 1, 4, '#263e61');
+          } else {
+            px(ctx, wx - 1, wy - 1, 1, 1, '#263e61');
+            px(ctx, wx + 1, wy + 1, 1, 1, '#263e61');
+            px(ctx, wx + 1, wy - 1, 1, 1, '#263e61');
+            px(ctx, wx - 1, wy + 1, 1, 1, '#263e61');
+          }
+        }
+        drawWheel(-12, 4);
+        drawWheel(12, 4);
+
+        const scarfWave = Math.round(Math.sin(t * (moving ? 15 : 3.5)) * (moving ? 1.6 : 0.7));
+        const maneWave = Math.round(Math.cos(t * (moving ? 14 : 3)) * (moving ? 1.4 : 0.5));
+
+        if (ride.driver === 'fluttershy') {
+          // ---- Back seat: Mini Poodle (Passenger) ----
+          px(ctx, -14, -19, 8, 9, '#f9f1e2');
+          px(ctx, -13, -18, 6, 7, '#fffcf5');
+          px(ctx, -6, -16, 4, 3, '#fffcf5'); // paw holding waist
+          px(ctx, -14, -27, 8, 3, '#fffcf5');
+          px(ctx, -14, -25, 9, 7, '#f9f1e2');
+          px(ctx, -16, -24, 3, 6, '#e6d6bc');
+          if (moving) px(ctx, -18, -23 + scarfWave, 3, 4, '#e6d6bc');
+          px(ctx, -6, -22, 3, 3, '#fffcf5');
+          px(ctx, -4, -22, 1, 1, '#4a3324');
+          px(ctx, -8, -23, 2, 2, '#3b281a');
+          px(ctx, -7, -23, 1, 1, '#ffffff');
+          // Fluttering baby-blue ribbon
+          px(ctx, -13, -19, 6, 2, '#6cb8ed');
+          px(ctx, -18 - Math.round(speedNorm * 3), -19 + scarfWave, 5, 2, '#8ed1fc');
+
+          // ---- Front seat: Fluttershy (Driver) ----
+          px(ctx, -3, -19, 9, 9, '#fff099');
+          px(ctx, 0, -13, 4, 5, '#ebd46a');
+          px(ctx, 4, -17, 5, 3, '#fff099'); // hoof on handlebar
+          px(ctx, -2, -18, 5, 4, '#fff7c2'); // wing
+          px(ctx, -1, -29, 11, 9, '#fff099');
+          px(ctx, 9, -26, 3, 5, '#fff099');
+          px(ctx, 0, -31, 3, 3, '#fff099');
+          px(ctx, 6, -27, 3, 3, '#3ba69e');
+          px(ctx, 7, -27, 1, 1, '#ffffff');
+          px(ctx, 5, -24, 2, 1, '#f79ab8');
+          // Flowing pink mane
+          px(ctx, -1, -30, 9, 3, '#f7adc9');
+          px(ctx, 6, -29, 4, 3, '#ffd4e5');
+          px(ctx, -5, -28, 5, 7, '#f7adc9');
+          px(ctx, -8 - Math.round(speedNorm * 4), -26 + maneWave, 5, 4, '#ffd4e5');
+          px(ctx, -10 - Math.round(speedNorm * 5), -24 + scarfWave, 4, 3, '#f7adc9');
+          // Fluttering scarf
+          px(ctx, -2, -20, 8, 2, '#78c3f7');
+          px(ctx, -9 - Math.round(speedNorm * 4), -20 + scarfWave, 7, 2, '#9cd9ff');
+          px(ctx, -12 - Math.round(speedNorm * 5), -19 + maneWave, 4, 2, '#f7adc9');
+        } else {
+          // ---- Back seat: Fluttershy (Passenger, relaxing & holding on) ----
+          px(ctx, -15, -19, 9, 9, '#fff099');
+          px(ctx, -13, -13, 4, 4, '#ebd46a');
+          px(ctx, -7, -17, 5, 3, '#fff099'); // hoof resting on Poodle's back
+          px(ctx, -14, -18, 5, 4, '#fff7c2'); // wing
+          px(ctx, -14, -29, 11, 9, '#fff099');
+          px(ctx, -4, -26, 3, 5, '#fff099'); // muzzle
+          px(ctx, -13, -31, 3, 3, '#fff099'); // ear
+          px(ctx, -7, -27, 3, 3, '#3ba69e');
+          px(ctx, -6, -27, 1, 1, '#ffffff');
+          px(ctx, -8, -24, 2, 1, '#f79ab8');
+          // Flowing pink mane streaming backward
+          px(ctx, -14, -30, 9, 3, '#f7adc9');
+          px(ctx, -7, -29, 4, 3, '#ffd4e5');
+          px(ctx, -18, -28, 5, 7, '#f7adc9');
+          px(ctx, -21 - Math.round(speedNorm * 4), -26 + maneWave, 5, 4, '#ffd4e5');
+          px(ctx, -23 - Math.round(speedNorm * 5), -24 + scarfWave, 4, 3, '#f7adc9');
+          // Pink/baby-blue scarf fluttering behind passenger Fluttershy
+          px(ctx, -15, -20, 8, 2, '#78c3f7');
+          px(ctx, -22 - Math.round(speedNorm * 4), -20 + scarfWave, 7, 2, '#f7adc9');
+
+          // ---- Front seat: Mini Poodle (Driver!) ----
+          px(ctx, -2, -19, 8, 9, '#f9f1e2');
+          px(ctx, -1, -18, 6, 7, '#fffcf5');
+          px(ctx, 4, -17, 5, 3, '#fffcf5'); // paws proudly on handlebars!
+          px(ctx, -2, -27, 8, 3, '#fffcf5');
+          px(ctx, -2, -25, 9, 7, '#f9f1e2');
+          px(ctx, -4, -24, 3, 6, '#e6d6bc');
+          if (moving) px(ctx, -6, -23 + scarfWave, 3, 4, '#e6d6bc');
+          px(ctx, 6, -22, 4, 3, '#fffcf5'); // snout facing forward
+          px(ctx, 9, -22, 1, 1, '#4a3324'); // nose
+          px(ctx, 4, -23, 2, 2, '#3b281a'); // happy eye
+          px(ctx, 5, -23, 1, 1, '#ffffff');
+          px(ctx, 2, -20, 2, 1, '#f7a6be'); // blush
+          // Poodle driver baby-blue scarf fluttering
+          px(ctx, -1, -19, 6, 2, '#6cb8ed');
+          px(ctx, -6 - Math.round(speedNorm * 3), -19 + scarfWave, 5, 2, '#9cd9ff');
+        }
+
+        ctx.restore();
+      }
+
+      function drawNightRideScene(t, dt) {
+        // 1. Midnight blue & soft blue autumn night sky
+        px(ctx, 0, 0, 240, 24, '#0f1d36');
+        px(ctx, 0, 24, 240, 24, '#16294b');
+        px(ctx, 0, 48, 240, 22, '#1f3863');
+        px(ctx, 0, 70, 240, 20, '#2a497d');
+        px(ctx, 0, 90, 240, 16, '#375c96');
+
+        // Twinkling sky stars
+        for (let i = 0; i < 20; i++) {
+          const sx = (i * 37 + 13) % 236;
+          const sy = (i * 19 + 5) % 64;
+          const tw = Math.sin(t * 2.6 + i * 1.3) > 0.25 ? 2 : 1;
+          const col = i % 3 === 0 ? '#ffffff' : i % 3 === 1 ? '#bfe4ff' : '#fff1ad';
+          drawTwinkleStar(ctx, sx, sy, tw, col);
+        }
+
+        // Glowing soft moon
+        px(ctx, 192, 16, 18, 18, 'rgba(173, 219, 255, 0.18)');
+        px(ctx, 195, 19, 12, 12, '#fff5cc');
+        px(ctx, 197, 21, 8, 8, '#fffbe8');
+        px(ctx, 202, 22, 3, 3, '#f2e3a7');
+
+        // 2. Parallax Layer 1 (0.18x): Distant cozy town skyline
+        const p1 = -((ride.worldX * 0.18) % 240);
+        for (let rep = -1; rep <= 1; rep++) {
+          const bx = p1 + rep * 240;
+          const buildings = [
+            [8, 58, 28, 48, '#1a2f52'],
+            [38, 48, 24, 58, '#203861'],
+            [64, 62, 30, 44, '#182b4c'],
+            [98, 44, 22, 62, '#233e6b'],
+            [124, 56, 34, 50, '#1a2f52'],
+            [162, 50, 26, 56, '#213a63'],
+            [192, 60, 38, 46, '#182b4c']
+          ];
+          for (const [rx, ry, rw, rh, col] of buildings) {
+            px(ctx, bx + rx, ry, rw, rh, col);
+            for (let wy = ry + 6; wy < 96; wy += 9) {
+              for (let wx = rx + 5; wx < rx + rw - 6; wx += 8) {
+                if ((wx + wy) % 3 !== 0) {
+                  px(ctx, bx + wx, wy, 3, 4, (wx + wy) % 2 === 0 ? '#ffd885' : '#8ed0fa');
+                }
+              }
+            }
+          }
+        }
+
+        // 3. Parallax Layer 2 (0.45x): Autumn trees & park silhouettes
+        const p2 = -((ride.worldX * 0.45) % 240);
+        for (let rep = -1; rep <= 1; rep++) {
+          const tx = p2 + rep * 240;
+          const trees = [
+            [20, '#8f4f38', '#b86c3e'],
+            [72, '#344f78', '#486a9c'],
+            [132, '#9e5836', '#c97b42'],
+            [188, '#7a443c', '#a85f40']
+          ];
+          for (const [ox, darkC, midC] of trees) {
+            px(ctx, tx + ox + 6, 82, 4, 24, '#3a2d3b');
+            px(ctx, tx + ox, 66, 16, 18, darkC);
+            px(ctx, tx + ox + 2, 62, 12, 16, midC);
+          }
+          px(ctx, tx, 95, 240, 11, '#263f66');
+          px(ctx, tx, 94, 240, 2, '#3c5e91');
+        }
+
+        // 4. Foreground (1.0x): Sidewalk & asphalt road
+        px(ctx, 0, 104, 240, 12, '#4a6b91');
+        px(ctx, 0, 104, 240, 2, '#698db5');
+        px(ctx, 0, 114, 240, 2, '#334d6e');
+        px(ctx, 0, 116, 240, 34, '#1d2d47');
+        px(ctx, 0, 116, 240, 2, '#293e5e');
+
+        // Road center dashed lines scrolling at 1.0x
+        const dashOff = -((ride.worldX) % 32);
+        for (let dx = dashOff - 32; dx < 260; dx += 32) {
+          px(ctx, dx, 132, 16, 2, '#7db9e8');
+        }
+
+        // Streetlights (including the special aesthetic stop at SPECIAL_SPOT_X = 240)
+        const lampPositions = [75, SPECIAL_SPOT_X, 420, 600, 780];
+        for (const lx of lampPositions) {
+          const sx = wrapRelX(lx);
+          drawStreetlight(sx, true);
+        }
+
+        // Aesthetic special stop glow & fairy fireflies at SPECIAL_SPOT_X = 240
+        {
+          const spx = wrapRelX(SPECIAL_SPOT_X);
+          if (spx > -40 && spx < 280) {
+            if (!ride.specialTriggered) {
+              const fy = 66 + Math.round(Math.sin(t * 3) * 3);
+              drawTwinkleStar(ctx, spx - 10, fy, 2, '#fff1ad');
+              drawTwinkleStar(ctx, spx + 12, fy - 4, 2, '#9cd9ff');
+              drawPixelHeart(ctx, spx, 58 + Math.round(Math.cos(t * 2.5) * 2), '#f497b6');
+            }
+          }
+        }
+
+        // Park bench near SPECIAL_SPOT_X & x = 420
+        for (const benchX of [SPECIAL_SPOT_X + 12, 420 + 12]) {
+          const bx = wrapRelX(benchX);
+          if (bx > -30 && bx < 270) {
+            px(ctx, bx, 96, 20, 3, '#6e96bf');
+            px(ctx, bx, 100, 20, 2, '#8ab4de');
+            px(ctx, bx + 2, 102, 2, 4, '#2c486e');
+            px(ctx, bx + 16, 102, 2, 4, '#2c486e');
+          }
+        }
+
+        // Baby-blue cozy cafe awning at x = 600
+        {
+          const cx = wrapRelX(600) + 14;
+          if (cx > -50 && cx < 290) {
+            px(ctx, cx, 72, 34, 32, '#243c63');
+            px(ctx, cx + 2, 74, 30, 6, '#87cbfa');
+            for (let i = 0; i < 30; i += 6) {
+              px(ctx, cx + 2 + i, 74, 3, 6, '#eef8ff');
+            }
+            px(ctx, cx + 6, 84, 10, 10, '#ffe394');
+            px(ctx, cx + 20, 86, 8, 18, '#4a6b8f');
+          }
+        }
+
+        // Lakeside moon railing at x = 780
+        {
+          const rx = wrapRelX(780) - 24;
+          if (rx > -60 && rx < 280) {
+            px(ctx, rx, 98, 48, 2, '#7db7e8');
+            for (let i = 4; i < 48; i += 10) {
+              px(ctx, rx + i, 98, 2, 8, '#5b8ec2');
+            }
+          }
+        }
+
+        // Cute small glowing Halloween pumpkins along sidewalk
+        const pumpkinXs = [64, SPECIAL_SPOT_X - 11, SPECIAL_SPOT_X + 36, 410, 588, 770, 780];
+        for (const pxx of pumpkinXs) {
+          drawSidewalkPumpkin(wrapRelX(pxx), 99);
+        }
+
+        // Exhaust smoke particles behind scooter
+        for (const p of ride.exhaust) {
+          const alpha = Math.max(0, p.life / p.maxLife);
+          const sz = alpha > 0.5 ? 3 : 2;
+          ctx.fillStyle = `rgba(205, 232, 250, ${(alpha * 0.65).toFixed(2)})`;
+          ctx.fillRect(Math.round(p.x), Math.round(p.y), sz, sz);
+        }
+
+        // Scooter with Fluttershy & Mini Poodle
+        drawScooterAndRiders(t);
+
+        // Gently drifting autumn leaves across night scene
+        for (const leaf of ride.nightLeaves) {
+          const lx = leaf.x + Math.sin(t * 2 + leaf.phase) * 3;
+          px(ctx, lx, leaf.y, 3, 2, leaf.color);
+          px(ctx, lx + 1, leaf.y + 1, 1, 1, '#ffe08a');
+        }
+      }
+
+      // =========================================================
+      // 12. Main Animation Loop
+      // =========================================================
+      let lastTime = performance.now();
+
+      function frame(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        const t = now / 1000;
+
+        // Update autumn leaves outside window
+        for (const leaf of leaves) {
+          leaf.y += leaf.vy * dt;
+          if (leaf.y > 82) {
+            leaf.y = 19;
+            leaf.x = 23 + Math.random() * 54;
+          }
+        }
+
+        // Periodic blinking
+        const blink = (t % 3.8) > 3.66;
+
+        // Determine character moods & render scene
+        ctx.clearRect(0, 0, 240, 150);
+
+        if (state.mode === 'nightride') {
+          updateNightRide(dt, t);
+          drawNightRideScene(t, dt);
+        } else {
+          let fMood = 'study';
+          let pMood = 'attentive';
+          let holdBouquet = false;
+
+          if (state.mode === 'story') {
+            const cur = STORY[state.lineIndex];
+            fMood = cur.mood;
+            pMood = cur.poodleMood;
+          } else if (state.mode === 'bouquet' || state.mode === 'ticket') {
+            fMood = 'blush';
+            pMood = 'love';
+            holdBouquet = true;
+          }
+
+          drawRoom(t);
+          drawDeskAndItems();
+
+          const poodleX = state.mode === 'bouquet' || state.mode === 'ticket' ? 76 : 66;
+          drawMiniPoodle(ctx, poodleX, 94, pMood, t, blink, holdBouquet);
+          drawFluttershy(ctx, 108, 76, fMood, t, blink);
+
+          // Ambient twinkling stars during end of story & bouquet/ticket
+          if (state.mode === 'bouquet' || state.mode === 'ticket' || (state.mode === 'story' && state.lineIndex === STORY.length - 1)) {
+            if (Math.random() < dt * 7 && sceneStars.length < 24) {
+              spawnSceneStarBurst(1);
+            }
+          }
+        }
+
+        // Render active stars
+        for (let i = sceneStars.length - 1; i >= 0; i--) {
+          const s = sceneStars[i];
+          s.life -= dt;
+          if (s.life <= 0) {
+            sceneStars.splice(i, 1);
+            continue;
+          }
+          const size = Math.sin(t * 6 + s.phase) > 0.2 ? 2 : 1;
+          drawTwinkleStar(ctx, s.x, s.y, size, s.color);
+        }
+
+        // Render floating hearts in main scene
+        for (let i = sceneHearts.length - 1; i >= 0; i--) {
+          const h = sceneHearts[i];
+          h.x += h.vx * dt;
+          h.y += h.vy * dt;
+          h.life -= dt;
+          if (h.life <= 0) {
+            sceneHearts.splice(i, 1);
+            continue;
+          }
+          drawPixelHeart(ctx, h.x, h.y, h.color);
+        }
+
+        // Render bouquet & hug canvases when visible
+        if (state.mode === 'bouquet') {
+          drawDetailedBouquet(t);
+        }
+        if (state.mode === 'ticket') {
+          drawHugScene(t, dt);
+        }
+
+        requestAnimationFrame(frame);
+      }
+
+      requestAnimationFrame(frame);
+
+      // =========================================================
+      // 12. Dialogue Typewriter & Story Progression
+      // =========================================================
+      function showHint(msg, duration = 2000) {
+        hintChip.textContent = msg;
+        hintChip.classList.add('visible');
+        clearTimeout(state.hintTimer);
+        state.hintTimer = setTimeout(() => {
+          hintChip.classList.remove('visible');
+        }, duration);
+      }
+
+      function renderDialogueLine(idx) {
+        clearInterval(state.typeTimer);
+        const line = STORY[idx];
+        state.lineIndex = idx;
+        state.typedChars = 0;
+        state.isTyping = true;
+
+        speakerTag.textContent = line.speaker;
+        speakerTag.className = `speaker-tag ${line.role}`;
+        stepCounter.textContent = `${idx + 1} / ${STORY.length}`;
+        dialogueText.textContent = '';
+
+        if (line.poodleMood === 'love' || line.mood === 'happy') {
+          spawnSceneHeart(84, 86, '#f48fb1');
+        }
+        if (idx === STORY.length - 1) {
+          spawnSceneStarBurst(14);
+        }
+
+        state.typeTimer = setInterval(() => {
+          state.typedChars++;
+          dialogueText.textContent = line.text.slice(0, state.typedChars);
+          if (state.typedChars >= line.text.length) {
+            finishTyping();
+          }
+        }, 20);
+      }
+
+      function finishTyping() {
+        clearInterval(state.typeTimer);
+        state.isTyping = false;
+        const line = STORY[state.lineIndex];
+        dialogueText.textContent = line.text;
+      }
+
+      function advanceStory() {
+        if (state.mode !== 'story') return;
+
+        if (state.isTyping) {
+          finishTyping();
+          return;
+        }
+
+        playClickChime();
+
+        if (state.lineIndex < STORY.length - 1) {
+          renderDialogueLine(state.lineIndex + 1);
+        } else {
+          enterBouquetScene();
+        }
+      }
+
+      function enterBouquetScene() {
+        state.mode = 'bouquet';
+        dialogueBox.classList.add('hidden');
+        bouquetPanel.classList.add('active');
+        spawnSceneStarBurst(22);
+        spawnSceneHeart(94, 82, '#7ec5f7');
+        spawnSceneHeart(116, 70, '#f48fb1');
+        playSurpriseFanfare();
+        showHint('💐 Kejutan mawar baby blue!', 2600);
+      }
+
+      function enterTicketScene() {
+        state.mode = 'ticket';
+        appShell.classList.remove('night-mode');
+        titleEmoji.textContent = '🍂';
+        titleText.textContent = 'Jumat Sore & Kangen Kamu';
+        rideBubble.classList.remove('visible');
+        ridePanel.classList.remove('active');
+        bouquetPanel.classList.remove('active');
+        ticketPanel.classList.add('active');
+        claimBtn.disabled = false;
+        claimBtn.textContent = state.claimed ? 'Berangkat Naik Motor 🛵' : 'Klaim Tiket 💙';
+        spawnHugHearts(10);
+        playSurpriseFanfare();
+        showHint('🎟️ Tiket Spesial terbuka!', 2400);
+      }
+
+      function transitionToNightRide() {
+        if (state.transitioning) return;
+        state.transitioning = true;
+        fadeCurtain.classList.add('active');
+
+        setTimeout(() => {
+          state.mode = 'nightride';
+          ride.vx = 0;
+          ride.inputLeft = false;
+          ride.inputRight = false;
+          ride.exhaust = [];
+          appShell.classList.add('night-mode');
+          titleEmoji.textContent = '🌙';
+          titleText.textContent = 'Malam Musim Gugur • Night Ride';
+          ticketPanel.classList.remove('active');
+          bouquetPanel.classList.remove('active');
+          dialogueBox.classList.add('hidden');
+          ridePanel.classList.add('active');
+          fadeCurtain.classList.remove('active');
+          state.transitioning = false;
+          claimBtn.disabled = false;
+          if (!ride.specialTriggered) {
+            showHint('🛵 Arahkan ke kanan menuju lampu jalan estetik~', 3200);
+          } else {
+            showHint('🛵 Bebas jalan-jalan kiri & kanan!', 2600);
+          }
+        }, 560);
+      }
+
+      function startGame() {
+        startBgm();
+        playClickChime();
+        resetGame();
+      }
+
+      function resetGame() {
+        startBgm();
+        playClickChime();
+        clearInterval(state.typeTimer);
+        state.mode = 'story';
+        state.claimed = false;
+        state.transitioning = false;
+        ride.vx = 0;
+        ride.worldX = 60;
+        ride.dir = 1;
+        ride.driver = 'fluttershy';
+        ride.inputLeft = false;
+        ride.inputRight = false;
+        ride.specialTriggered = false;
+        ride.exhaust = [];
+        fadeCurtain.classList.remove('active');
+        rideBubble.classList.remove('visible');
+        appShell.classList.remove('night-mode');
+        titleEmoji.textContent = '🍂';
+        titleText.textContent = 'Jumat Sore & Kangen Kamu';
+        claimedStamp.classList.remove('visible');
+        claimBtn.disabled = false;
+        claimBtn.textContent = 'Klaim Tiket 💙';
+        startOverlay.classList.add('hidden');
+        bouquetPanel.classList.remove('active');
+        ticketPanel.classList.remove('active');
+        ridePanel.classList.remove('active');
+        dialogueBox.classList.remove('hidden');
+        renderDialogueLine(0);
+        showHint('✨ Klik layar atau tekan Lanjut', 2500);
+      }
+
+      // =========================================================
+      // 14. Interactive Point-and-Click Touches & Event Listeners
+      // =========================================================
+      startBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        startGame();
+      });
+
+      nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        startBgm();
+        advanceStory();
+      });
+
+      dialogueBox.addEventListener('click', () => {
+        startBgm();
+        advanceStory();
+      });
+
+      stageWrap.addEventListener('click', (e) => {
+        startBgm();
+        if (state.mode === 'intro') {
+          startGame();
+          return;
+        }
+        // Convert click to virtual 240x150 coords for cute micro-hearts
+        const rect = sceneCanvas.getBoundingClientRect();
+        const vx = ((e.clientX - rect.left) / rect.width) * 240;
+        const vy = ((e.clientY - rect.top) / rect.height) * 150;
+        spawnSceneHeart(vx, vy, vx < 100 ? '#7ec5f7' : '#f48fb1');
+
+        if (state.mode === 'story') {
+          advanceStory();
+        } else {
+          playHeartPop();
+        }
+      });
+
+      rideBubble.addEventListener('click', (e) => {
+        e.stopPropagation();
+        playClickChime();
+        closeRideBubble();
+      });
+
+      openTicketBtn.addEventListener('click', () => {
+        enterTicketScene();
+      });
+
+      hugStage.addEventListener('click', () => {
+        state.hugPulse = 1;
+        spawnHugHearts(10);
+        playHeartPop();
+      });
+
+      claimBtn.addEventListener('click', () => {
+        if (state.transitioning) return;
+        startBgm();
+        state.hugPulse = 1;
+        spawnHugHearts(14);
+        spawnSceneStarBurst(18);
+        if (!state.claimed) {
+          state.claimed = true;
+          claimedStamp.classList.add('visible');
+          claimBtn.disabled = true;
+          claimBtn.textContent = 'Siap Berangkat! 🛵✨';
+          playSurpriseFanfare();
+          setTimeout(transitionToNightRide, 950);
+        } else {
+          playClickChime();
+          transitionToNightRide();
+        }
+      });
+
+      switchDriverBtn.addEventListener('click', () => {
+        startBgm();
+        ride.driver = ride.driver === 'fluttershy' ? 'poodle' : 'fluttershy';
+        spawnSceneHeart(120, 86, ride.driver === 'poodle' ? '#8ed1fc' : '#f48fb1');
+        spawnSceneStarBurst(8);
+        playHeartPop();
+        const who = ride.driver === 'poodle' ? 'Mini Poodle nyetir! 🐾' : 'Fluttershy nyetir! 🦋';
+        showHint(`🔄 Gantian nyetir: ${who}`, 1800);
+      });
+
+      // Night Ride Hold-to-Steer Touch & Mouse Controls
+      function bindSteerButton(btn, side) {
+        const setPressed = (down) => {
+          if (side === 'left') ride.inputLeft = down;
+          else ride.inputRight = down;
+          btn.classList.toggle('pressed', down);
+        };
+
+        btn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          startBgm();
+          setPressed(true);
+        });
+        btn.addEventListener('pointerup', () => setPressed(false));
+        btn.addEventListener('pointerleave', () => setPressed(false));
+        btn.addEventListener('pointercancel', () => setPressed(false));
+      }
+
+      bindSteerButton(leftBtn, 'left');
+      bindSteerButton(rightBtn, 'right');
+
+      backToTicketBtn.addEventListener('click', () => {
+        playClickChime();
+        enterTicketScene();
+      });
+
+      rideReplayBtn.addEventListener('click', resetGame);
+      replayBtn.addEventListener('click', resetGame);
+      restartTopBtn.addEventListener('click', resetGame);
+
+      soundBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
+        soundLabel.textContent = soundEnabled ? 'Musik' : 'Mute';
+        if (soundEnabled) {
+          startBgm();
+          syncBgmMute();
+          playClickChime();
+        } else {
+          syncBgmMute();
+        }
+      });
+
+      // Keyboard support (Enter / Space for story, ArrowLeft/Right or A/D for Night Ride)
+      window.addEventListener('keydown', (e) => {
+        if (state.mode === 'nightride') {
+          if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+            e.preventDefault();
+            startBgm();
+            ride.inputLeft = true;
+            leftBtn.classList.add('pressed');
+          } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+            e.preventDefault();
+            startBgm();
+            ride.inputRight = true;
+            rightBtn.classList.add('pressed');
+          } else if ((e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') && rideBubble.classList.contains('visible')) {
+            e.preventDefault();
+            playClickChime();
+            closeRideBubble();
+          }
+          return;
+        }
+
+        if (e.key === 'Enter' || e.key === ' ') {
+          if (state.mode === 'intro') {
+            e.preventDefault();
+            startGame();
+          } else if (state.mode === 'story') {
+            e.preventDefault();
+            advanceStory();
+          } else if (state.mode === 'bouquet') {
+            e.preventDefault();
+            enterTicketScene();
+          }
+        }
+      });
+
+      window.addEventListener('keyup', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+          ride.inputLeft = false;
+          leftBtn.classList.remove('pressed');
+        } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+          ride.inputRight = false;
+          rightBtn.classList.remove('pressed');
+        }
+      });
+
+      window.addEventListener('blur', () => {
+        ride.inputLeft = false;
+        ride.inputRight = false;
+        leftBtn.classList.remove('pressed');
+        rightBtn.classList.remove('pressed');
+      });
+    })();
+  </script>
+</body>
+</html>
